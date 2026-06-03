@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}登录 · Bilibili 数据管理系统{% endblock %}
+
+{% block content %}
+<div class="container-inner">
+  <div class="auth-wrap">
+    <div class="card">
+      <p class="card-title"><i class="bi bi-box-arrow-in-right"></i> 登录</p>
+      {% if error %}<div class="alert-soft alert-error">{{ error }}</div>{% endif %}
+      <form method="post">
+        <div class="form-field mb-3">
+          <label>用户名或邮箱</label>
+          <input name="account" autocomplete="username" required />
+        </div>
+        <div class="form-field mb-3">
+          <label>密码</label>
+          <input name="password" type="password" autocomplete="current-password" required />
+        </div>
+        <button class="btn btn-primary" type="submit"><i class="bi bi-check2"></i> 登录</button>
+        <a class="btn btn-secondary" href="/register">注册账号</a>
+      </form>
+      <p class="text-muted mt-3" style="font-size:.82rem;">
+        管理员演示账号：<code>admin_00001</code>，密码：<code>bilibili-admin_00001-demo</code>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}UP 主对比 · Bilibili 数据分析平台{% endblock %}
+
+{% block head %}
+<style>
+  .compare-page { padding:32px 0 60px; }
+  .compare-header { margin-bottom:24px; }
+  .compare-header h2 { font-size:1.4rem;font-weight:800; }
+  .compare-header p  { color:var(--text-muted);font-size:.9rem;margin-top:4px; }
+  .up-chips { display:flex;flex-wrap:wrap;gap:8px;margin-top:12px; }
+  .up-chip {
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--bili-pink-light);color:var(--bili-pink-dark);
+    font-size:.84rem;font-weight:600;padding:6px 14px;border-radius:999px;
+    border:1px solid rgba(251,114,153,.25);
+  }
+  .up-chip .rm { cursor:pointer;opacity:.65;font-size:.8rem;transition:opacity .2s; }
+  .up-chip .rm:hover { opacity:1; }
+  .compare-charts-grid { display:grid;grid-template-columns:1fr 1fr;gap:24px; }
+  @media(max-width:768px){ .compare-charts-grid{grid-template-columns:1fr;} }
+  #compareHint { color:var(--text-muted);font-size:.88rem;text-align:center;padding:40px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-inner compare-page">
+
+  <!-- 标题 -->
+  <div class="compare-header">
+    <h2><i class="bi bi-people-fill" style="color:var(--bili-pink)"></i> UP 主多维对比</h2>
+    <p>最多添加 5 位 UP 主，通过雷达图 &amp; 柱状图进行多维对比分析</p>
+  </div>
+
+  <!-- ── 输入区 ────────────────────────────────────── -->
+  <div class="card mb-4">
+    <p class="card-title"><i class="bi bi-person-plus"></i> 添加 UP 主</p>
+    <div class="d-flex gap-2 flex-wrap align-items-center">
+      <input type="text" id="upInput" class="filter-input"
+        placeholder="输入 UP 主昵称，按回车或点击添加"
+        style="flex:1;min-width:200px;"
+        onkeydown="if(event.key==='Enter') ComparePage.addUp()" />
+      <button class="btn btn-primary" id="addUpBtn" onclick="ComparePage.addUp()">
+        <i class="bi bi-plus-lg"></i> 添加
+      </button>
+      <button class="btn btn-secondary" onclick="ComparePage.clearAll()">
+        <i class="bi bi-trash"></i> 清空
+      </button>
+    </div>
+
+    <!-- UP 主 Chip 列表 -->
+    <div class="up-chips" id="upChips"></div>
+
+    <!-- 对比按钮 -->
+    <div class="mt-3">
+      <button class="btn btn-primary" id="compareBtn" onclick="ComparePage.runCompare()" style="display:none">
+        <i class="bi bi-bar-chart-steps"></i> 开始对比
+      </button>
+      <span id="upCountHint" class="text-muted ms-2" style="font-size:.83rem;"></span>
+    </div>
+  </div>
+
+  <!-- ── 对比结果 ─────────────────────────────────── -->
+  <div id="compareResults" style="display:none">
+
+    <!-- 加载动画 -->
+    <div id="compareLoading" class="text-center py-4">
+      <div class="spinner-border" style="color:var(--bili-pink)" role="status"></div>
+      <p class="mt-2 text-muted">正在拉取数据…</p>
+    </div>
+
+    <!-- 图表区（加载完后显示） -->
+    <div id="compareCharts" style="display:none">
+      <div class="compare-charts-grid mb-4">
+        <!-- ECharts 多系列雷达图 -->
+        <div class="card">
+          <p class="card-title"><i class="bi bi-radar"></i> 多维雷达对比</p>
+          <div id="radarCompare" class="echarts-box" style="height:340px;"></div>
+        </div>
+        <!-- ECharts 分组柱状图 -->
+        <div class="card">
+          <p class="card-title"><i class="bi bi-bar-chart-grouped"></i> 均值柱状对比</p>
+          <div id="barCompare" class="echarts-box" style="height:340px;"></div>
+        </div>
+      </div>
+
+      <!-- 数据汇总卡片列表 -->
+      <div class="d-flex flex-wrap gap-3" id="upSummaryCards"></div>
+    </div>
+
+  </div>
+
+  <!-- 初始提示 -->
+  <div id="compareHint">
+    <i class="bi bi-arrow-up-circle" style="font-size:2rem;display:block;margin-bottom:8px;color:var(--bili-pink);"></i>
+    请在上方添加 UP 主后点击「开始对比」
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script>
+// UP 对比页模块初始化
+ComparePage.init();
+</script>
+{% endblock %}

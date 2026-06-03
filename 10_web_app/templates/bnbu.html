@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}BNBU 实时热点 - Bilibili 数据平台{% endblock %}
+
+{% block head %}
+{# 先引入样式，确保首屏无 FOUC（Flash of Unstyled Content） #}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/bnbu.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="bnbu-dashboard" id="bnbuDashboard">
+
+  <!-- ── Hero 区：渐变背景 + 实时脉冲 + 更新时间 + 刷新按钮 ── -->
+  <section class="hero-section" id="heroSection" aria-label="BNBU 实时热点概览">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-content">
+      <h1 id="heroTitle">
+        {# live-dot 使用金币黄脉冲动画，强调"实时"语义 #}
+        <span class="live-dot" aria-label="实时更新中" title="实时更新"></span>
+        BNBU 实时热点
+      </h1>
+      <p class="subtitle">
+        聚合 Bilibili 上与北师港浸大相关的视频与弹幕数据，每日自动更新
+      </p>
+      <div class="last-updated" id="lastUpdated" aria-live="polite">加载中...</div>
+      <button id="refreshBtn" class="refresh-btn" type="button" aria-label="手动触发爬取刷新">
+        <i class="bi bi-arrow-clockwise" aria-hidden="true"></i> 手动刷新
+      </button>
+    </div>
+  </section>
+
+  <!-- ── 核心指标卡片（5 个） ─────────────────────────────────── -->
+  <section class="stat-cards" id="statCards" aria-label="核心数据指标">
+    <div class="stat-card" data-stat="video_count" id="statVideoCount" role="article">
+      <div class="stat-icon"><i class="bi bi-play-circle"></i></div>
+      <div class="stat-label">视频数</div>
+      <div class="stat-value" aria-live="polite">-</div>
+    </div>
+    <div class="stat-card" data-stat="up_count" id="statUpCount" role="article">
+      <div class="stat-icon"><i class="bi bi-person-video3"></i></div>
+      <div class="stat-label">UP 主数</div>
+      <div class="stat-value" aria-live="polite">-</div>
+    </div>
+    <div class="stat-card" data-stat="total_view" id="statTotalView" role="article">
+      <div class="stat-icon"><i class="bi bi-eye"></i></div>
+      <div class="stat-label">总播放</div>
+      <div class="stat-value" aria-live="polite">-</div>
+    </div>
+    <div class="stat-card" data-stat="total_like" id="statTotalLike" role="article">
+      <div class="stat-icon"><i class="bi bi-heart"></i></div>
+      <div class="stat-label">总点赞</div>
+      <div class="stat-value" aria-live="polite">-</div>
+    </div>
+    <div class="stat-card" data-stat="avg_view" id="statAvgView" role="article">
+      <div class="stat-icon"><i class="bi bi-graph-up"></i></div>
+      <div class="stat-label">平均播放</div>
+      <div class="stat-value" aria-live="polite">-</div>
+    </div>
+  </section>
+
+  <!-- ── 图表网格（2×2 + 通栏） ────────────────────────────── -->
+  <section class="charts-grid" id="chartsGrid" aria-label="数据可视化图表">
+
+    <!-- 左上：热门视频 Top10（柱状图，可切换排序维度） -->
+    <div class="chart-box" id="boxTopVideos">
+      <h3><span aria-hidden="true">🔥</span> 热门视频 Top 10</h3>
+      <div class="chart-controls">
+        <label for="topVideoSort" class="sr-only">排序维度</label>
+        <select id="topVideoSort" aria-label="切换排序维度">
+          <option value="view">按播放量</option>
+          <option value="likes">按点赞</option>
+          <option value="coin">按投币</option>
+          <option value="favorite">按收藏</option>
+        </select>
+      </div>
+      <div id="chartTopVideos" style="height: 400px;" role="img" aria-label="热门视频 Top 10 柱状图"></div>
+    </div>
+
+    <!-- 右上：分区分布（环形饼图） -->
+    <div class="chart-box" id="boxCategories">
+      <h3><span aria-hidden="true">📺</span> 分区分布</h3>
+      <div id="chartCategories" style="height: 400px;" role="img" aria-label="视频分区分布饼图"></div>
+    </div>
+
+    <!-- 左下：UP 主排行（横向柱状图） -->
+    <div class="chart-box" id="boxTopUps">
+      <h3><span aria-hidden="true">👑</span> UP 主排行</h3>
+      <div id="chartTopUps" style="height: 400px;" role="img" aria-label="UP 主播放量排行横向柱状图"></div>
+    </div>
+
+    <!-- 右下：弹幕词云（ECharts wordcloud 插件） -->
+    <div class="chart-box" id="boxWordcloud">
+      <h3><span aria-hidden="true">💬</span> 弹幕热词</h3>
+      <div id="chartWordcloud" style="height: 400px;" role="img" aria-label="弹幕热词词云图"></div>
+    </div>
+
+    <!-- 通栏底部：发布时间分布（柱+线组合图） -->
+    <div class="chart-box chart-full" id="boxTimeDistribution">
+      <h3><span aria-hidden="true">📅</span> 发布时间分布</h3>
+      <div id="chartTimeDistribution" style="height: 300px;" role="img" aria-label="视频发布时间分布组合图"></div>
+    </div>
+
+  </section>
+
+</div>{# /bnbu-dashboard #}
+
+{#
+  wordcloud 插件必须在 echarts 核心库（已在 base.html 引入）之后加载，
+  因此放在 block content 末尾，确保 DOM 与 echarts 均就绪后再初始化图表。
+  CDN 选用 jsdelivr 的固定版本号 2.1.0，保证缓存稳定性。
+#}
+<script src="https://cdn.jsdelivr.net/npm/echarts-wordcloud@2.1.0/dist/echarts-wordcloud.min.js"></script>
+<script src="{{ url_for('static', filename='js/bnbu.js') }}"></script>
+{% endblock %}

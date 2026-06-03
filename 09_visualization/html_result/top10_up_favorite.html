@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Awesome-pyecharts</title>
+                <script type="text/javascript" src="https://assets.pyecharts.org/assets/v5/echarts.min.js"></script>
+            <script type="text/javascript" src="https://assets.pyecharts.org/assets/v5/themes/macarons.js"></script>
+
+
+<style id="dbms-chart-polish">
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    background: #fff;
+    font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    color: #1f2937;
+    overflow: hidden;
+  }
+  .chart-container {
+    width: 100vw !important;
+    height: 650px !important;
+    min-height: 650px;
+    background: #fff;
+  }
+</style>
+
+
+<script id="dbms-chart-normalizer">
+function __dbmsPolishChart(chart, option) {
+  const file = (location.pathname.split('/').pop() || '').toLowerCase();
+  const isPie = option.series && option.series.some(s => s.type === 'pie');
+  const isBar = option.series && option.series.some(s => s.type === 'bar');
+
+  option.backgroundColor = '#fff';
+
+  const titles = Array.isArray(option.title) ? option.title : (option.title ? [option.title] : []);
+  titles.forEach(t => {
+    t.left = 24;
+    t.top = 20;
+    t.padding = 0;
+    t.itemGap = 12;
+    t.textStyle = Object.assign({
+      color: '#1f2937',
+      fontSize: 20,
+      fontWeight: 800,
+      lineHeight: 28
+    }, t.textStyle || {});
+    t.subtextStyle = Object.assign({
+      color: '#6b7280',
+      fontSize: 13,
+      fontWeight: 600,
+      lineHeight: 20
+    }, t.subtextStyle || {});
+  });
+
+  const legends = Array.isArray(option.legend) ? option.legend : (option.legend ? [option.legend] : []);
+  legends.forEach(l => {
+    l.borderWidth = 0;
+    l.backgroundColor = 'transparent';
+    l.itemWidth = 14;
+    l.itemHeight = 10;
+    l.textStyle = Object.assign({ color: '#374151', fontSize: 12 }, l.textStyle || {});
+  });
+
+  if (isBar) {
+    legends.forEach(l => { l.show = false; });
+    option.grid = Object.assign({
+      top: 106,
+      left: 72,
+      right: 28,
+      bottom: 118,
+      containLabel: true
+    }, option.grid || {});
+    (option.xAxis || []).forEach(axis => {
+      axis.axisLabel = Object.assign({
+        color: '#4b5563',
+        fontSize: 11,
+        lineHeight: 15,
+        interval: 0,
+        hideOverlap: true,
+        overflow: 'truncate',
+        width: 90
+      }, axis.axisLabel || {});
+    });
+    (option.yAxis || []).forEach(axis => {
+      axis.axisLabel = Object.assign({ color: '#4b5563', fontSize: 11 }, axis.axisLabel || {});
+      axis.splitLine = Object.assign({ show: true, lineStyle: { color: '#eef0f4' } }, axis.splitLine || {});
+    });
+    (option.series || []).forEach(s => {
+      if (s.type === 'bar') {
+        s.barMaxWidth = 42;
+        s.itemStyle = Object.assign({ borderRadius: [6, 6, 0, 0] }, s.itemStyle || {});
+      }
+    });
+  }
+
+  if (isPie) {
+    legends.forEach(l => {
+      l.show = true;
+      l.orient = 'vertical';
+      l.right = 24;
+      l.left = null;
+      l.top = 96;
+      l.itemGap = 10;
+      l.type = 'scroll';
+      l.height = 420;
+    });
+    (option.series || []).forEach(s => {
+      if (s.type !== 'pie') return;
+      s.roseType = false;
+      s.radius = ['44%', '68%'];
+      s.center = ['43%', '56%'];
+      s.minAngle = 3;
+      s.avoidLabelOverlap = true;
+      s.label = Object.assign({
+        show: true,
+        formatter: '{b}\\n{d}%',
+        color: '#374151',
+        fontSize: 12,
+        fontWeight: 600,
+        lineHeight: 18
+      }, s.label || {});
+      s.labelLine = Object.assign({
+        show: true,
+        length: 16,
+        length2: 10,
+        smooth: true
+      }, s.labelLine || {});
+      s.itemStyle = Object.assign({
+        borderColor: '#fff',
+        borderWidth: 3
+      }, s.itemStyle || {});
+      s.emphasis = Object.assign({
+        scale: true,
+        scaleSize: 8,
+        label: { fontSize: 14, fontWeight: 800 }
+      }, s.emphasis || {});
+    });
+    option.color = ['#00A1D6', '#FB7299', '#FFB11B', '#7c3aed', '#10b981', '#ef4444', '#64748b', '#8b5cf6', '#14b8a6', '#94a3b8'];
+  }
+
+  chart.setOption(option, true);
+  setTimeout(() => chart.resize(), 80);
+  window.addEventListener('resize', () => chart.resize());
+}
+</script>
+
+</head>
+<body >
+    <div id="87951860baf6405796622a888dcd1a5f" class="chart-container"></div>
+    <script>
+        var chart_87951860baf6405796622a888dcd1a5f = echarts.init(
+            document.getElementById('87951860baf6405796622a888dcd1a5f'), 'macarons', {renderer: 'canvas'});
+        var option_87951860baf6405796622a888dcd1a5f = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "bar",
+            "name": "total_favorite",
+            "legendHoverLink": true,
+            "data": [
+                18909900.0,
+                17396023.0,
+                9886737.0,
+                8411854.0,
+                8062575.0,
+                7902112.0,
+                5528834.0,
+                5338357.0,
+                5115306.0,
+                4896984.0
+            ],
+            "realtimeSort": false,
+            "showBackground": false,
+            "stackStrategy": "samesign",
+            "cursor": "pointer",
+            "barMinHeight": 0,
+            "barCategoryGap": "20%",
+            "barGap": "30%",
+            "large": false,
+            "largeThreshold": 400,
+            "seriesLayoutBy": "column",
+            "datasetIndex": 0,
+            "clip": true,
+            "zlevel": 0,
+            "z": 2,
+            "label": {
+                "show": false,
+                "margin": 8
+            }
+        }
+    ],
+    "legend": [
+        {
+            "data": [
+                "total_favorite"
+            ],
+            "selected": {},
+            "show": true,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderWidth": 1,
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "axis",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "textStyle": {
+            "fontSize": 14
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "xAxis": [
+        {
+            "show": true,
+            "scale": false,
+            "nameLocation": "end",
+            "nameGap": 15,
+            "gridIndex": 0,
+            "axisLabel": {
+                "show": true,
+                "rotate": 30,
+                "margin": 8,
+                "fontSize": 10
+            },
+            "inverse": false,
+            "offset": 0,
+            "splitNumber": 5,
+            "minInterval": 0,
+            "splitLine": {
+                "show": true,
+                "lineStyle": {
+                    "show": true,
+                    "width": 1,
+                    "opacity": 1,
+                    "curveness": 0,
+                    "type": "solid"
+                }
+            },
+            "data": [
+                "\u8001\u756a\u8304",
+                "\u5c0f\u6f6e\u9662\u957f",
+                "\u8001\u5e08\u597d\u6211\u53eb\u4f55\u540c\u5b66",
+                "\u539f\u795e",
+                "\u67d0\u5e7b\u541b",
+                "\u54e6\u547cw",
+                "\u7ef5\u7f8a\u6599\u7406",
+                "\u76d7\u6708\u793e\u98df\u9047\u8bb0",
+                "\u51c9\u98ceKaze",
+                "\u624d\u758f\u5b66\u6d45\u7684\u624d\u6d45"
+            ]
+        }
+    ],
+    "yAxis": [
+        {
+            "show": true,
+            "scale": false,
+            "nameLocation": "end",
+            "nameGap": 15,
+            "gridIndex": 0,
+            "axisLabel": {
+                "show": true,
+                "margin": 8,
+                "formatter": "{value}"
+            },
+            "inverse": false,
+            "offset": 0,
+            "splitNumber": 5,
+            "minInterval": 0,
+            "splitLine": {
+                "show": true,
+                "lineStyle": {
+                    "show": true,
+                    "width": 1,
+                    "opacity": 1,
+                    "curveness": 0,
+                    "type": "solid"
+                }
+            }
+        }
+    ],
+    "title": [
+        {
+            "show": true,
+            "text": "UP\u4e3bfavorite\u6392\u884c Top10",
+            "target": "blank",
+            "subtext": "\u6570\u636e\u6765\u6e90\uff1aBilibili \u6bcf\u5468\u5fc5\u770b\u699c\uff08DS3043 Project\uff09",
+            "subtarget": "blank",
+            "top": "4%",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ],
+    "dataZoom": [
+        {
+            "show": true,
+            "type": "inside",
+            "showDetail": true,
+            "showDataShadow": true,
+            "realtime": true,
+            "start": 20,
+            "end": 80,
+            "orient": "horizontal",
+            "zoomLock": false,
+            "filterMode": "filter"
+        }
+    ]
+};
+        __dbmsPolishChart(chart_87951860baf6405796622a888dcd1a5f, option_87951860baf6405796622a888dcd1a5f);
+    </script>
+</body>
+</html>

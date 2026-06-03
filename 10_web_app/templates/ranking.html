@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}每周榜单 · Bilibili 数据管理系统{% endblock %}
+
+{% block content %}
+<div class="container-inner ranking-page">
+  <div class="page-header dashboard-header">
+    <div>
+      <h1><i class="bi bi-list-ol text-pink"></i> 每周榜单</h1>
+      <p>按周次、关键词、分区和指标筛选 Bilibili 每周必看视频。</p>
+    </div>
+    <a class="btn btn-secondary" href="/stats"><i class="bi bi-bar-chart"></i> 查看统计</a>
+  </div>
+
+  <section class="metric-strip" id="rankingKpis">
+    <div class="metric-tile"><span>当前期数</span><strong id="rankKpiWeek">—</strong></div>
+    <div class="metric-tile"><span>筛选视频</span><strong id="rankKpiCount">—</strong></div>
+    <div class="metric-tile"><span>总播放</span><strong id="rankKpiView">—</strong></div>
+    <div class="metric-tile"><span>总点赞</span><strong id="rankKpiLike">—</strong></div>
+    <div class="metric-tile"><span>涉及分区</span><strong id="rankKpiCategory">—</strong></div>
+  </section>
+
+  <div class="card control-surface">
+    <div class="control-grid">
+      <div class="form-field">
+        <label>榜单周次</label>
+        <select id="weekSelect"></select>
+      </div>
+      <div class="form-field">
+        <label>关键词</label>
+        <input id="rankKeyword" placeholder="标题 / UP 主 / 推荐理由" />
+      </div>
+      <div class="form-field">
+        <label>分区</label>
+        <select id="rankCategory"><option value="">全部分区</option></select>
+      </div>
+      <div class="form-field">
+        <label>排序</label>
+        <select id="rankSort">
+          <option value="rank">榜单排名</option>
+          <option value="view">播放量</option>
+          <option value="like">点赞数</option>
+          <option value="favorite">收藏数</option>
+          <option value="time">发布时间</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>方向</label>
+        <select id="rankOrder">
+          <option value="asc">升序</option>
+          <option value="desc">降序</option>
+        </select>
+      </div>
+      <div class="form-field control-actions">
+        <label>&nbsp;</label>
+        <button class="btn btn-primary" onclick="RankingPage.loadRanking()"><i class="bi bi-search"></i> 查询</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ranking-layout">
+    <section class="card ranking-main">
+      <div class="table-headline">
+        <div>
+          <p class="card-title mb-1"><i class="bi bi-table"></i> 榜单明细</p>
+          <p id="rankingMeta" class="text-muted mb-0"></p>
+        </div>
+        <span id="rankingStatus" class="badge badge-blue">Ready</span>
+      </div>
+      <div class="responsive-table">
+        <table class="data-table ranking-table">
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>视频</th>
+              <th>UP 主</th>
+              <th>分区</th>
+              <th>播放</th>
+              <th>点赞</th>
+              <th>收藏</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="rankingRows"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="rankingEmpty" style="display:none">
+        <div class="empty-icon"><i class="bi bi-inbox"></i></div>
+        <p>没有符合筛选条件的榜单视频。</p>
+      </div>
+    </section>
+
+    <aside class="card ranking-side">
+      <p class="card-title"><i class="bi bi-stars"></i> 本期 Top 3</p>
+      <div id="rankingTopList" class="compact-list"></div>
+      <div class="divider"></div>
+      <p class="card-title"><i class="bi bi-pie-chart"></i> 分区分布</p>
+      <div id="rankingCategoryList" class="category-bars"></div>
+    </aside>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script>RankingPage.init();</script>
+{% endblock %}

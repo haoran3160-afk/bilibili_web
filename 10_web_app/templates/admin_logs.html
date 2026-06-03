@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}管理员日志 · Bilibili 数据管理系统{% endblock %}
+
+{% block content %}
+<div class="container-inner">
+  <div class="page-header">
+    <h1><i class="bi bi-clock-history text-pink"></i> 管理员日志</h1>
+    <p>查看最近 200 条管理员操作记录。</p>
+  </div>
+  <div class="card">
+    <a class="btn btn-secondary mb-3" href="/admin/videos"><i class="bi bi-arrow-left"></i> 返回视频管理</a>
+    <div style="overflow:auto">
+      <table class="data-table">
+        <thead><tr><th>ID</th><th>管理员</th><th>操作</th><th>表</th><th>目标 ID</th><th>时间</th></tr></thead>
+        <tbody id="logRows"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script>AdminLogsPage.init();</script>
+{% endblock %}

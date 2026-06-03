@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}统计看板 · Bilibili 数据分析平台{% endblock %}
+
+{% block content %}
+<div class="container-inner stats-page">
+  <div class="page-header dashboard-header">
+    <div>
+      <h1><i class="bi bi-bar-chart-line text-pink"></i> 统计看板</h1>
+      <p>结合 MySQL 实时摘要与离线 ECharts 分析结果，展示视频、UP 主、用户行为和模型分析。</p>
+    </div>
+    <a class="btn btn-secondary" href="/ranking"><i class="bi bi-list-ol"></i> 查看周榜</a>
+  </div>
+
+  <section class="metric-strip stats-overview">
+    <div class="metric-tile"><span>视频记录</span><strong id="statsVideoCount">—</strong></div>
+    <div class="metric-tile"><span>UP 主</span><strong id="statsUploaderCount">—</strong></div>
+    <div class="metric-tile"><span>用户账号</span><strong id="statsUserCount">—</strong></div>
+    <div class="metric-tile"><span>收藏行为</span><strong id="statsFavoriteCount">—</strong></div>
+    <div class="metric-tile"><span>评论记录</span><strong id="statsCommentCount">—</strong></div>
+  </section>
+
+  <div class="stats-dashboard">
+    <aside class="card chart-nav">
+      <div class="toolbar chart-search">
+        <input id="chartSearch" placeholder="搜索图表，例如 播放 / UP / 词云" oninput="StatsPage.filterCharts()" />
+      </div>
+
+      {% set groups = [
+        ('rank', '视频排行', 'bi-trophy', [
+          ('top10_video_view', '播放量 Top 10'),
+          ('top10_video_like', '点赞 Top 10'),
+          ('top10_video_coin', '投币 Top 10'),
+          ('top10_video_favorite', '收藏 Top 10'),
+          ('top10_video_danmaku', '弹幕 Top 10'),
+          ('top10_video_reply', '评论 Top 10'),
+          ('top10_video_share', '分享 Top 10'),
+          ('category_pie', '分区分布')
+        ]),
+        ('up', 'UP 主分析', 'bi-person-video3', [
+          ('top10_up_view', 'UP 播放量'),
+          ('top10_up_like', 'UP 点赞'),
+          ('top10_up_coin', 'UP 投币'),
+          ('top10_up_favorite', 'UP 收藏'),
+          ('top10_up_count', '上榜次数')
+        ]),
+        ('text', '文本与词云', 'bi-cloud', [
+          ('wordcloud_title', '标题词云'),
+          ('wordcloud_desc', '简介词云'),
+          ('wordcloud_reason', '推荐理由词云')
+        ]),
+        ('ml', '模型分析', 'bi-cpu', [
+          ('correlation_heatmap', '相关性热力图'),
+          ('classifier_comparison', '分类器对比'),
+          ('cluster_scatter', '聚类散点图')
+        ]),
+        ('finding', '创新发现', 'bi-lightbulb', [
+          ('bnbu_compare', 'BNBU vs 全站'),
+          ('old_vs_new', '新旧数据对比'),
+          ('finding_time_pattern', '时间规律'),
+          ('finding_title_length', '标题长度'),
+          ('finding_triple_rate', '三连率')
+        ])
+      ] %}
+
+      {% for group_id, group_label, icon, charts in groups %}
+      <div class="chart-group" data-group="{{ group_id }}">
+        <p class="chart-group-title"><i class="bi {{ icon }}"></i> {{ group_label }}</p>
+        {% for fname, label in charts %}
+        <button
+          class="chart-link {% if fname == 'top10_video_view' %}active{% endif %}"
+          data-title="{{ label }}"
+          data-file="{{ fname }}"
+          onclick="StatsPage.openChart('{{ fname }}', '{{ label }}', this)">
+          {{ label }}
+        </button>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </aside>
+
+    <main class="card chart-viewer">
+      <div class="chart-viewer-head">
+        <div>
+          <p class="card-title mb-1"><i class="bi bi-display"></i> <span id="chartTitle">播放量 Top 10</span></p>
+          <p class="text-muted mb-0" id="chartHint">离线 ECharts 图表已嵌入当前系统，可用于报告截图和课堂演示。</p>
+        </div>
+        <a class="btn btn-outline" id="chartOpenNew" href="/viz/top10_video_view.html" target="_blank">
+          <i class="bi bi-box-arrow-up-right"></i> 新窗口
+        </a>
+      </div>
+
+      <div class="iframe-wrap chart-frame-wrap">
+        <div class="iframe-loading" id="chartLoading">
+          <div class="spinner-border" style="color:var(--bili-pink)" role="status"></div>
+        </div>
+        <iframe class="chart-iframe" id="chartFrame"
+          src="/viz/top10_video_view.html"
+          onload="StatsPage.frameLoaded()"
+          title="统计图表">
+        </iframe>
+      </div>
+    </main>
+  </div>
+
+  <section class="stats-bottom">
+    <div class="card">
+      <p class="card-title"><i class="bi bi-database"></i> 数据库工作负载</p>
+      <table class="metrics-table">
+        <tbody id="statsWorkloadRows"></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <p class="card-title"><i class="bi bi-pie-chart"></i> 视频分区 Top 8</p>
+      <div id="statsCategoryBars" class="category-bars"></div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script>StatsPage.init();</script>
+{% endblock %}

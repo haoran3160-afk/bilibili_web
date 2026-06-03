@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}搜索视频 · Bilibili 数据分析平台{% endblock %}
+
+{% block content %}
+<!-- ══ Hero 搜索区 ════════════════════════════════════ -->
+<section class="search-hero" id="searchHero">
+  <div class="hero-inner">
+    <h1><i class="bi bi-search"></i> 视频数据检索</h1>
+    <p class="hero-sub">在 7000+ 条 Bilibili 每周必看数据中搜索、筛选、排序</p>
+    <div class="search-bar-wrap">
+      <input type="text" id="searchInput" placeholder="输入标题关键词 / UP主名…" autocomplete="off" />
+      <button id="searchBtn"><i class="bi bi-search"></i> 搜索</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 主内容区 ══════════════════════════════════════ -->
+<div class="container-inner" style="padding-top:28px;padding-bottom:48px;">
+
+  <!-- ── 筛选器（可折叠） ──────────────────────────── -->
+  <div class="filter-panel mb-4" id="filterPanel">
+    <div class="filter-toggle" id="filterToggle" onclick="toggleFilter()">
+      <span><i class="bi bi-funnel"></i> 高级筛选 &amp; 排序</span>
+      <i class="bi bi-chevron-down" id="filterChevron"></i>
+    </div>
+    <div class="filter-body" id="filterBody">
+      <div class="filter-row">
+        <label>分区</label>
+        <select class="filter-select" id="filterTname">
+          <option value="">全部分区</option>
+          <!-- 由 JS 动态填充 -->
+        </select>
+
+        <label>播放量</label>
+        <input type="number" class="filter-input" id="filterMinView" placeholder="最小" style="width:100px;" />
+        <span style="color:var(--text-muted)">–</span>
+        <input type="number" class="filter-input" id="filterMaxView" placeholder="最大" style="width:100px;" />
+      </div>
+      <div class="filter-row">
+        <label>点赞数</label>
+        <input type="number" class="filter-input" id="filterMinLike" placeholder="最小" style="width:100px;" />
+        <span style="color:var(--text-muted)">–</span>
+        <input type="number" class="filter-input" id="filterMaxLike" placeholder="最大" style="width:100px;" />
+
+        <label>排序</label>
+        <select class="filter-select" id="filterSort">
+          <option value="view">播放量</option>
+          <option value="like">点赞</option>
+          <option value="coin">投币</option>
+          <option value="favorite">收藏</option>
+          <option value="danmaku">弹幕</option>
+          <option value="reply">评论</option>
+          <option value="share">分享</option>
+          <option value="time">发布时间</option>
+        </select>
+        <select class="filter-select" id="filterOrder">
+          <option value="desc">降序</option>
+          <option value="asc">升序</option>
+        </select>
+
+        <button class="btn btn-primary" id="applyFilterBtn" onclick="applyFilter()">
+          <i class="bi bi-check2"></i> 应用
+        </button>
+        <button class="btn btn-secondary" onclick="resetFilter()">
+          <i class="bi bi-arrow-counterclockwise"></i> 重置
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 结果统计行 ────────────────────────────────── -->
+  <div class="d-flex align-items-center justify-content-between mb-3" id="resultBar" style="display:none!important">
+    <p class="text-muted mb-0" id="resultCount" style="font-size:.88rem;"></p>
+    <select class="filter-select" id="perPageSelect" onchange="changePerPage(this.value)">
+      <option value="20">每页 20</option>
+      <option value="40">每页 40</option>
+      <option value="60">每页 60</option>
+    </select>
+  </div>
+
+  <!-- ── 视频卡片网格 ──────────────────────────────── -->
+  <div class="video-grid" id="videoGrid">
+    <!-- 初始骨架屏 8 个 -->
+    {% for i in range(8) %}
+    <div class="skeleton-card">
+      <div class="skeleton-cover"><div class="skeleton"></div></div>
+      <div class="skeleton-body">
+        <div class="skeleton skeleton-line w-full"></div>
+        <div class="skeleton skeleton-line w-3-4"></div>
+        <div class="skeleton skeleton-line w-1-2"></div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- ── 空状态 ────────────────────────────────────── -->
+  <div class="empty-state" id="emptyState" style="display:none">
+    <div class="empty-icon"><i class="bi bi-inbox"></i></div>
+    <p>没有找到符合条件的视频，请换个关键词试试~</p>
+  </div>
+
+  <!-- ── 分页器 ────────────────────────────────────── -->
+  <div class="pagination mt-4" id="paginationWrap" style="display:none"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script>
+// 搜索首页模块初始化
+IndexPage.init();
+</script>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}我的收藏 · Bilibili 数据管理系统{% endblock %}
+
+{% block content %}
+<div class="container-inner">
+  <div class="page-header">
+    <h1><i class="bi bi-star text-pink"></i> 我的收藏</h1>
+    <p>查看和管理当前账号收藏的视频。</p>
+  </div>
+  <div class="video-grid" id="favoriteGrid"></div>
+  <div class="empty-state" id="favoriteEmpty" style="display:none">
+    <div class="empty-icon"><i class="bi bi-star"></i></div>
+    <p>还没有收藏视频。</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script>FavoritesPage.init();</script>
+{% endblock %}

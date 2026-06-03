@@ -1,0 +1,52 @@
+version: '3'
+
+# Hadoop Pseudo-Distributed Cluster Configuration
+services:
+  # NameNode: Manages the HDFS namespace and regulates access to files
+  namenode:
+    image: apache/hadoop:3
+    container_name: namenode
+    hostname: namenode
+    command: ["/bin/sh", "-c", "hdfs namenode -format -force -nonInteractive || true && hdfs namenode"]
+    ports:
+      - "9870:9870" # Web UI
+      - "9000:9000" # HDFS RPC
+    env_file:
+      - ./hadoop.env
+    volumes:
+      - ./04_cleaned:/data # Mount for uploading data to HDFS
+
+  # DataNode: Stores actual data blocks in HDFS
+  datanode:
+    image: apache/hadoop:3
+    container_name: datanode
+    command: [ "hdfs", "datanode" ]
+    depends_on:
+      - namenode
+    env_file:
+      - ./hadoop.env
+
+
+  # ResourceManager: Arbitrates resources among all applications in the system
+  resourcemanager:
+    image: apache/hadoop:3
+    container_name: resourcemanager
+    hostname: resourcemanager
+    command: [ "yarn", "resourcemanager" ]
+    ports:
+      - "8088:8088" # YARN Web UI
+    depends_on:
+      - namenode
+    env_file:
+      - ./hadoop.env
+
+  # NodeManager: Manages containers and monitors resource usage on a per-node basis
+  nodemanager:
+    image: apache/hadoop:3
+    container_name: nodemanager
+    command: [ "yarn", "nodemanager" ]
+    depends_on:
+      - resourcemanager
+    env_file:
+      - ./hadoop.env
+

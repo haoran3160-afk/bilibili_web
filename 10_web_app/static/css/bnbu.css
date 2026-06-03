@@ -1,0 +1,317 @@
+/*
+ * bnbu.css — BNBU 实时热点仪表盘专用样式
+ *
+ * 色彩设计决策：
+ *   #FB7299 (粉): B 站官方品牌色，用于主数字 / 强调
+ *   #00A1D6 (蓝): B 站官方品牌色，用于图表渐变终点 / UP 主图
+ *   #FFB11B (金): B 站金币色，用于实时脉冲点，暗示"有价值的实时数据"
+ *
+ * 布局决策：
+ *   max-width 1400px — 在 1080p 屏幕两侧保留呼吸空间
+ *   border-radius 12px/16px — 遵循 B 站 2.0 设计语言大圆角友好感
+ *   阴影 rgba(0,0,0,.06) — 极浅，让图表本身成为视觉焦点
+ */
+
+/* ── 容器 ─────────────────────────────────────────────── */
+.bnbu-dashboard {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+/* ── Hero ─────────────────────────────────────────────── */
+.hero-section {
+  position: relative;
+  border-radius: 16px;   /* 比卡片大，突显 hero 层级 */
+  overflow: hidden;
+  padding: 48px 40px;
+  color: white;
+  margin-bottom: 24px;
+}
+
+/*
+ * .hero-bg — 独立渐变层 z-index:0，内容层 z-index:1。
+ * 135deg 对角渐变在视觉上产生"流动感"，强化"实时"主题。
+ */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #FB7299 0%, #00A1D6 100%);
+  z-index: 0;
+}
+
+/* 细微噪点纹理增加质感 */
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-content h1 {
+  font-size: 2.4rem;   /* 移动端降至 1.6rem，见响应式节 */
+  margin-bottom: 10px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/*
+ * .live-dot — 金币黄脉冲圆点，语义上表示"实时"。
+ * 选金黄色而非红色：红色在中文语境有"错误/警告"暗示；
+ * 金黄对应 B 站金币体系，暗示"有价值"。
+ * 1.5s 周期 < 3Hz，满足 WCAG 2.1 §2.3.3 闪烁限制。
+ */
+.live-dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  background: #FFB11B;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(255,177,27,.3);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1; transform: scale(1);
+    box-shadow: 0 0 0 3px rgba(255,177,27,.3);
+  }
+  50% {
+    opacity: .75; transform: scale(1.25);
+    box-shadow: 0 0 0 7px rgba(255,177,27,.08);
+  }
+}
+
+.subtitle {
+  font-size: 1rem;
+  opacity: .9;
+  margin-bottom: 14px;
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+/* opacity:.7 降低视觉权重，作为辅助信息不与标题争焦点 */
+.last-updated {
+  font-size: .85rem;
+  opacity: .7;
+  margin-bottom: 16px;
+}
+
+/*
+ * .refresh-btn — 毛玻璃效果 (backdrop-filter) + 半透明白色描边，
+ * 在任意渐变色上都保持可见。胶囊形 border-radius: 20px 对应 B 站 UI。
+ */
+.refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 22px;
+  background: rgba(255,255,255,.18);
+  border: 1px solid rgba(255,255,255,.4);
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: .9rem;
+  font-weight: 500;
+  transition: background .2s, transform .15s;
+  font-family: inherit;
+}
+
+.refresh-btn:hover { background: rgba(255,255,255,.28); transform: translateY(-1px); }
+.refresh-btn:active { transform: translateY(0); }
+.refresh-btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.refresh-btn.loading .bi { animation: spin 1s linear infinite; }
+
+/* ── 指标卡片 ─────────────────────────────────────────── */
+/*
+ * auto-fit + minmax(180px, 1fr)：
+ *   ≥900px → 5 卡单行；小屏自动折叠为 2~3 列，
+ *   确保每卡宽度不低于 180px，文字不被压缩。
+ */
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  transition: transform .2s, box-shadow .2s;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 左侧渐变装饰条，hover 时显示 */
+.stat-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 12px; bottom: 12px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(to bottom, #FB7299, #00A1D6);
+  opacity: 0;
+  transition: opacity .2s;
+}
+
+/*
+ * hover: translateY(-2px) 而非 -4px — 微妙位移，避免视觉跳跃。
+ * 阴影加入品牌粉色调，比纯黑阴影更精致。
+ */
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(251,114,153,.15);
+}
+
+.stat-card:hover::before { opacity: 1; }
+
+.stat-icon { font-size: 1.3rem; color: #FB7299; opacity: .7; }
+.stat-label { font-size: .8rem; color: #6b7280; font-weight: 500; letter-spacing: .5px; }
+
+/*
+ * .stat-value: 2rem — 足够大形成"数字冲击感"，
+ * 但不超过 hero h1 的 2.4rem，保持层级清晰。
+ */
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #FB7299;
+  letter-spacing: -1px;
+  line-height: 1.1;
+}
+
+/* ── 图表网格 ─────────────────────────────────────────── */
+/*
+ * 2 列网格；最后通栏图表用 .chart-full (grid-column: 1/-1)。
+ * gap: 20px 比 stat-cards 的 16px 稍大，形成视觉分层。
+ */
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.chart-full { grid-column: 1 / -1; }
+
+.chart-box {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  position: relative;  /* 为 .chart-controls 绝对定位提供基准 */
+  transition: box-shadow .2s;
+}
+
+.chart-box:hover { box-shadow: 0 4px 16px rgba(0,0,0,.09); }
+
+.chart-box h3 {
+  font-size: 1.05rem;
+  margin-bottom: 14px;
+  color: #333;
+  font-weight: 600;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(0,0,0,.05);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/*
+ * .chart-controls 绝对定位右上角，
+ * top/right: 16px 与 padding 对齐，视觉上与标题行平齐。
+ */
+.chart-controls {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+}
+
+/* font-size:.8rem — 辅助控件不抢图表焦点 */
+.chart-controls select {
+  padding: 4px 10px 4px 8px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;   /* 小于卡片 12px，体现子层级 */
+  font-size: .8rem;
+  color: #555;
+  background: #fafafa;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color .2s;
+}
+
+.chart-controls select:hover,
+.chart-controls select:focus { border-color: #FB7299; outline: none; }
+
+/* ── 骨架屏 ───────────────────────────────────────────── */
+.chart-skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  border-radius: 8px;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── 辅助工具 ─────────────────────────────────────────── */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+.error-banner {
+  background: rgba(231,76,60,.08);
+  border: 1px solid rgba(231,76,60,.3);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #c0392b;
+  font-size: .9rem;
+  margin-bottom: 16px;
+  display: none;
+}
+.error-banner.visible { display: block; }
+
+/* ── 响应式 ───────────────────────────────────────────── */
+/* ≤900px：图表单列，避免平板竖屏两列过窄 */
+@media (max-width: 900px) {
+  .charts-grid { grid-template-columns: 1fr; }
+}
+
+/* ≤768px：标题缩小 + 卡片 2 列 */
+@media (max-width: 768px) {
+  .hero-section { padding: 32px 20px; }
+  .hero-content h1 { font-size: 1.6rem; }  /* 375px 手机安全下限 */
+  .stat-cards { grid-template-columns: 1fr 1fr; }
+  .bnbu-dashboard { padding: 16px 12px 32px; }
+}
+
+/* ≤480px：超窄屏单列卡片 */
+@media (max-width: 480px) {
+  .stat-cards { grid-template-columns: 1fr; }
+  .stat-value { font-size: 1.6rem; }
+}

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Awesome-pyecharts</title>
+                <script type="text/javascript" src="https://assets.pyecharts.org/assets/v5/echarts.min.js"></script>
+            <script type="text/javascript" src="https://assets.pyecharts.org/assets/v5/themes/macarons.js"></script>
+
+
+<style id="dbms-chart-polish">
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    background: #fff;
+    font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    color: #1f2937;
+    overflow: hidden;
+  }
+  .chart-container {
+    width: 100vw !important;
+    height: 650px !important;
+    min-height: 650px;
+    background: #fff;
+  }
+</style>
+
+
+<script id="dbms-chart-normalizer">
+function __dbmsPolishChart(chart, option) {
+  const file = (location.pathname.split('/').pop() || '').toLowerCase();
+  const isPie = option.series && option.series.some(s => s.type === 'pie');
+  const isBar = option.series && option.series.some(s => s.type === 'bar');
+
+  option.backgroundColor = '#fff';
+
+  const titles = Array.isArray(option.title) ? option.title : (option.title ? [option.title] : []);
+  titles.forEach(t => {
+    t.left = 24;
+    t.top = 20;
+    t.padding = 0;
+    t.itemGap = 12;
+    t.textStyle = Object.assign({
+      color: '#1f2937',
+      fontSize: 20,
+      fontWeight: 800,
+      lineHeight: 28
+    }, t.textStyle || {});
+    t.subtextStyle = Object.assign({
+      color: '#6b7280',
+      fontSize: 13,
+      fontWeight: 600,
+      lineHeight: 20
+    }, t.subtextStyle || {});
+  });
+
+  const legends = Array.isArray(option.legend) ? option.legend : (option.legend ? [option.legend] : []);
+  legends.forEach(l => {
+    l.borderWidth = 0;
+    l.backgroundColor = 'transparent';
+    l.itemWidth = 14;
+    l.itemHeight = 10;
+    l.textStyle = Object.assign({ color: '#374151', fontSize: 12 }, l.textStyle || {});
+  });
+
+  if (isBar) {
+    legends.forEach(l => { l.show = false; });
+    option.grid = Object.assign({
+      top: 106,
+      left: 72,
+      right: 28,
+      bottom: 118,
+      containLabel: true
+    }, option.grid || {});
+    (option.xAxis || []).forEach(axis => {
+      axis.axisLabel = Object.assign({
+        color: '#4b5563',
+        fontSize: 11,
+        lineHeight: 15,
+        interval: 0,
+        hideOverlap: true,
+        overflow: 'truncate',
+        width: 90
+      }, axis.axisLabel || {});
+    });
+    (option.yAxis || []).forEach(axis => {
+      axis.axisLabel = Object.assign({ color: '#4b5563', fontSize: 11 }, axis.axisLabel || {});
+      axis.splitLine = Object.assign({ show: true, lineStyle: { color: '#eef0f4' } }, axis.splitLine || {});
+    });
+    (option.series || []).forEach(s => {
+      if (s.type === 'bar') {
+        s.barMaxWidth = 42;
+        s.itemStyle = Object.assign({ borderRadius: [6, 6, 0, 0] }, s.itemStyle || {});
+      }
+    });
+  }
+
+  if (isPie) {
+    legends.forEach(l => {
+      l.show = true;
+      l.orient = 'vertical';
+      l.right = 24;
+      l.left = null;
+      l.top = 96;
+      l.itemGap = 10;
+      l.type = 'scroll';
+      l.height = 420;
+    });
+    (option.series || []).forEach(s => {
+      if (s.type !== 'pie') return;
+      s.roseType = false;
+      s.radius = ['44%', '68%'];
+      s.center = ['43%', '56%'];
+      s.minAngle = 3;
+      s.avoidLabelOverlap = true;
+      s.label = Object.assign({
+        show: true,
+        formatter: '{b}\\n{d}%',
+        color: '#374151',
+        fontSize: 12,
+        fontWeight: 600,
+        lineHeight: 18
+      }, s.label || {});
+      s.labelLine = Object.assign({
+        show: true,
+        length: 16,
+        length2: 10,
+        smooth: true
+      }, s.labelLine || {});
+      s.itemStyle = Object.assign({
+        borderColor: '#fff',
+        borderWidth: 3
+      }, s.itemStyle || {});
+      s.emphasis = Object.assign({
+        scale: true,
+        scaleSize: 8,
+        label: { fontSize: 14, fontWeight: 800 }
+      }, s.emphasis || {});
+    });
+    option.color = ['#00A1D6', '#FB7299', '#FFB11B', '#7c3aed', '#10b981', '#ef4444', '#64748b', '#8b5cf6', '#14b8a6', '#94a3b8'];
+  }
+
+  chart.setOption(option, true);
+  setTimeout(() => chart.resize(), 80);
+  window.addEventListener('resize', () => chart.resize());
+}
+</script>
+
+</head>
+<body >
+    <div id="632af3dc14d94123974006cc013b740f" class="chart-container"></div>
+    <script>
+        var chart_632af3dc14d94123974006cc013b740f = echarts.init(
+            document.getElementById('632af3dc14d94123974006cc013b740f'), 'macarons', {renderer: 'canvas'});
+        var option_632af3dc14d94123974006cc013b740f = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "bar",
+            "name": "danmaku",
+            "legendHoverLink": true,
+            "data": [
+                8863346.0,
+                3101213.0,
+                2203553.0,
+                1550712.0,
+                1189767.0,
+                1182232.0,
+                863724.0,
+                808960.0,
+                798143.0,
+                773176.0
+            ],
+            "realtimeSort": false,
+            "showBackground": false,
+            "stackStrategy": "samesign",
+            "cursor": "pointer",
+            "barMinHeight": 0,
+            "barCategoryGap": "20%",
+            "barGap": "30%",
+            "large": false,
+            "largeThreshold": 400,
+            "seriesLayoutBy": "column",
+            "datasetIndex": 0,
+            "clip": true,
+            "zlevel": 0,
+            "z": 2,
+            "label": {
+                "show": false,
+                "margin": 8
+            }
+        }
+    ],
+    "legend": [
+        {
+            "data": [
+                "danmaku"
+            ],
+            "selected": {},
+            "show": true,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderWidth": 1,
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "axis",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "textStyle": {
+            "fontSize": 14
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "xAxis": [
+        {
+            "show": true,
+            "scale": false,
+            "nameLocation": "end",
+            "nameGap": 15,
+            "gridIndex": 0,
+            "axisLabel": {
+                "show": true,
+                "rotate": 45,
+                "margin": 8,
+                "fontSize": 10
+            },
+            "inverse": false,
+            "offset": 0,
+            "splitNumber": 5,
+            "minInterval": 0,
+            "splitLine": {
+                "show": true,
+                "lineStyle": {
+                    "show": true,
+                    "width": 1,
+                    "opacity": 1,
+                    "curveness": 0,
+                    "type": "solid"
+                }
+            },
+            "data": [
+                "\u3010TF\u5bb6\u65cf\u30112026\u65b0\u5e74\u97f3\u4e50\u4f1a\u300c\u8363\u8000",
+                "\u3010TF\u5bb6\u65cf\u30112022 TF\u5bb6\u65cf\u590f\u65e5\u8fd0",
+                "\u3010TF\u5bb6\u65cf\u3011\u300a\u65b0\u6625\u8363\u8000\u5927\u4f5c\u6218\u300bEP1",
+                "\u3010\u54d4\u54e9\u54d4\u54e92020\u62dc\u5e74\u796d\u3011",
+                "\u3010\u6700\u4f1f\u5927\u7684\u4f5c\u54c1 | \u5b98\u65b9MV \u3011\u5468\u6770",
+                "\u3010\u65f6\u4ee3\u5c11\u5e74\u56e2\u3011\u300a\u5149\u73af\u4e2d\u7684\u5c11\u5e74\u2014\u2014\u201c\u8e2f",
+                "\u3010\u65f6\u4ee3\u5c11\u5e74\u56e2\u3011\u300a\u5faa\u68a6\u300b",
+                "\u3010\u65f6\u4ee3\u5c11\u5e74\u56e2\u3011\u300c\u4e94\u6708\u7c89\u4e1d\u89c1\u9762\u4f1a\u5b9e\u51b5\u300d",
+                "\u4f60\u88ab\u56f0\u57282019\u5e7410\u670825\u65e5\uff0c\u5982\u4f55",
+                "\u82b1\u4e00\u4e07\u516d\u4e70\u4e94\u5341\u4e2ab\u7ad9\u798f\u888b\u5f00\u7bb1\uff0c\u5168\u90e8\u9001"
+            ]
+        }
+    ],
+    "yAxis": [
+        {
+            "show": true,
+            "scale": false,
+            "nameLocation": "end",
+            "nameGap": 15,
+            "gridIndex": 0,
+            "axisLabel": {
+                "show": true,
+                "margin": 8,
+                "formatter": "{value}"
+            },
+            "inverse": false,
+            "offset": 0,
+            "splitNumber": 5,
+            "minInterval": 0,
+            "splitLine": {
+                "show": true,
+                "lineStyle": {
+                    "show": true,
+                    "width": 1,
+                    "opacity": 1,
+                    "curveness": 0,
+                    "type": "solid"
+                }
+            }
+        }
+    ],
+    "title": [
+        {
+            "show": true,
+            "text": "\u89c6\u9891danmaku\u6392\u884c Top10",
+            "target": "blank",
+            "subtext": "\u6570\u636e\u6765\u6e90\uff1aBilibili \u6bcf\u5468\u5fc5\u770b\u699c\uff08DS3043 Project\uff09",
+            "subtarget": "blank",
+            "top": "4%",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ],
+    "dataZoom": [
+        {
+            "show": true,
+            "type": "inside",
+            "showDetail": true,
+            "showDataShadow": true,
+            "realtime": true,
+            "start": 20,
+            "end": 80,
+            "orient": "horizontal",
+            "zoomLock": false,
+            "filterMode": "filter"
+        }
+    ]
+};
+        __dbmsPolishChart(chart_632af3dc14d94123974006cc013b740f, option_632af3dc14d94123974006cc013b740f);
+    </script>
+</body>
+</html>

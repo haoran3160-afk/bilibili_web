@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>视频分区分布</title>
+  <script src="https://assets.pyecharts.org/assets/v5/echarts.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; width:100%; height:100%; background:#fff; font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; color:#1f2937; overflow:hidden; }
+    .wrap { height:680px; padding:24px 28px; display:grid; grid-template-rows:auto 1fr; gap:12px; }
+    .head { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
+    h1 { margin:0; font-size:22px; font-weight:850; letter-spacing:0; }
+    .sub { margin-top:8px; color:#6b7280; font-size:13px; font-weight:600; }
+    .total { min-width:150px; padding:10px 14px; border:1px solid #eef0f4; border-radius:10px; text-align:right; }
+    .total span { display:block; color:#6b7280; font-size:12px; font-weight:700; }
+    .total strong { display:block; font-size:22px; line-height:1.2; color:#FB7299; }
+    .main { min-height:0; display:grid; grid-template-columns:minmax(0,1.25fr) 360px; gap:18px; align-items:stretch; }
+    #chart { width:100%; height:100%; min-height:560px; }
+    .side { border-left:1px solid #eef0f4; padding-left:20px; overflow:hidden; }
+    .side-title { margin:2px 0 14px; font-size:14px; color:#374151; font-weight:800; }
+    .bar { display:grid; grid-template-columns:92px 1fr 54px; gap:9px; align-items:center; margin-bottom:11px; font-size:12px; }
+    .name { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:700; color:#374151; }
+    .track { height:8px; border-radius:999px; background:#eef0f4; overflow:hidden; }
+    .fill { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#FB7299,#00A1D6); }
+    .value { color:#6b7280; font-variant-numeric:tabular-nums; text-align:right; }
+    @media(max-width:900px) { .main { grid-template-columns:1fr; } .side { display:none; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>视频分区分布</h1>
+        <div class="sub">数据来源：Bilibili 每周必看榜 · 按视频主分区统计</div>
+      </div>
+      <div class="total"><span>视频总数</span><strong>8,632</strong></div>
+    </div>
+    <div class="main">
+      <div id="chart"></div>
+      <aside class="side">
+        <div class="side-title">Top 分区占比</div>
+        <div class="bar"><span class="name" title="搞笑">搞笑</span><span class="track"><span class="fill" style="width:100.00%"></span></span><span class="value">862</span></div>
+        <div class="bar"><span class="name" title="日常">日常</span><span class="track"><span class="fill" style="width:63.23%"></span></span><span class="value">545</span></div>
+        <div class="bar"><span class="name" title="单机游戏">单机游戏</span><span class="track"><span class="fill" style="width:60.67%"></span></span><span class="value">523</span></div>
+        <div class="bar"><span class="name" title="短片·手书·配音">短片·手书·配音</span><span class="track"><span class="fill" style="width:42.34%"></span></span><span class="value">365</span></div>
+        <div class="bar"><span class="name" title="手机游戏">手机游戏</span><span class="track"><span class="fill" style="width:37.82%"></span></span><span class="value">326</span></div>
+        <div class="bar"><span class="name" title="美食制作">美食制作</span><span class="track"><span class="fill" style="width:36.19%"></span></span><span class="value">312</span></div>
+        <div class="bar"><span class="name" title="影视杂谈">影视杂谈</span><span class="track"><span class="fill" style="width:33.64%"></span></span><span class="value">290</span></div>
+        <div class="bar"><span class="name" title="电子竞技">电子竞技</span><span class="track"><span class="fill" style="width:31.44%"></span></span><span class="value">271</span></div>
+        <div class="bar"><span class="name" title="科学科普">科学科普</span><span class="track"><span class="fill" style="width:27.96%"></span></span><span class="value">241</span></div>
+        <div class="bar"><span class="name" title="综合">综合</span><span class="track"><span class="fill" style="width:23.90%"></span></span><span class="value">206</span></div>
+        <div class="bar"><span class="name" title="手工">手工</span><span class="track"><span class="fill" style="width:23.90%"></span></span><span class="value">206</span></div>
+        <div class="bar"><span class="name" title="鬼畜调教">鬼畜调教</span><span class="track"><span class="fill" style="width:22.62%"></span></span><span class="value">195</span></div>
+      </aside>
+    </div>
+  </div>
+  <script>
+    const data = [{"name": "搞笑", "value": 862}, {"name": "日常", "value": 545}, {"name": "单机游戏", "value": 523}, {"name": "短片·手书·配音", "value": 365}, {"name": "手机游戏", "value": 326}, {"name": "美食制作", "value": 312}, {"name": "影视杂谈", "value": 290}, {"name": "电子竞技", "value": 271}, {"name": "科学科普", "value": 241}, {"name": "综合", "value": 206}, {"name": "手工", "value": 206}, {"name": "鬼畜调教", "value": 195}, {"name": "人文历史", "value": 188}, {"name": "动漫杂谈", "value": 171}, {"name": "其他分区", "value": 3931}];
+    const chart = echarts.init(document.getElementById('chart'), null, { renderer: 'canvas' });
+    const palette = ['#00A1D6', '#FB7299', '#FFB11B', '#7c3aed', '#10b981', '#ef4444', '#64748b', '#8b5cf6', '#14b8a6', '#f97316', '#84cc16', '#06b6d4', '#a855f7', '#f43f5e', '#94a3b8'];
+    chart.setOption({
+      color: palette,
+      tooltip: { trigger:'item', formatter: p => `${p.name}<br/>${p.value} 个视频 · ${p.percent}%` },
+      legend: { type:'scroll', orient:'vertical', right: 8, top: 40, bottom: 30, itemWidth: 13, itemHeight: 9, textStyle: { color:'#4b5563', fontSize:12 } },
+      series: [{
+        name: '分区', type: 'pie', radius: ['46%', '70%'], center: ['42%', '54%'], avoidLabelOverlap: true,
+        minAngle: 2, data,
+        itemStyle: { borderColor:'#fff', borderWidth:3 },
+        label: { color:'#374151', fontSize:12, fontWeight:700, formatter: '{b}\n{d}%' },
+        labelLine: { length:14, length2:8, smooth:true },
+        emphasis: { scale:true, scaleSize:8, label: { fontSize:14, fontWeight:850 } }
+      }]
+    });
+    window.addEventListener('resize', () => chart.resize());
+  </script>
+</body>
+</html>

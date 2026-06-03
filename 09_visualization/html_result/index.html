@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bilibili 每周必看 数据分析报告</title>
+  <meta name="description" content="DS3043 Project - Bilibili 每周必看视频数据分析报告，涵盖视频排行、UP主分析、词云、机器学习与创新分析。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ── CSS 变量 ── */
+    :root {
+      --bili-pink:   #FB7299;
+      --bili-blue:   #00A1D6;
+      --bili-dark:   #1a1a2e;
+      --card-bg:     #ffffff;
+      --card-border: #f0f0f0;
+      --text-primary:#1f2937;
+      --text-muted:  #6b7280;
+      --shadow-sm:   0 2px 8px rgba(0,0,0,.08);
+      --shadow-md:   0 8px 24px rgba(0,0,0,.14);
+      --shadow-lg:   0 16px 40px rgba(0,0,0,.18);
+      --radius:      12px;
+      --transition:  all .25s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: #f5f7fb;
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, var(--bili-pink) 0%, #ff4d6d 35%, var(--bili-blue) 100%);
+      padding: 80px 24px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-inner { position: relative; max-width: 820px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,.2);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.35);
+      color: #fff;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 2px 12px rgba(0,0,0,.25);
+      margin-bottom: 12px;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.88);
+      margin-bottom: 32px;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      background: rgba(255,255,255,.15);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: var(--radius);
+      padding: 14px 28px;
+      color: #fff;
+      min-width: 120px;
+    }
+    .stat-item .num {
+      font-size: 1.8rem;
+      font-weight: 900;
+      display: block;
+    }
+    .stat-item .label { font-size: .8rem; opacity: .85; }
+
+    /* ── Main Container ── */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* ── Section Title ── */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      margin-top: 48px;
+    }
+    .section-title:first-child { margin-top: 0; }
+    .section-title .icon {
+      font-size: 1.6rem;
+      width: 48px; height: 48px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--bili-pink), var(--bili-blue));
+      flex-shrink: 0;
+    }
+    .section-title h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .section-title p { font-size: .85rem; color: var(--text-muted); }
+
+    /* ── Card Grid ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-5px);
+      border-color: var(--bili-pink);
+    }
+    .card-emoji { font-size: 1.6rem; }
+    .card h3 {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .card p {
+      font-size: .8rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .card .arrow {
+      margin-top: auto;
+      font-size: .8rem;
+      color: var(--bili-pink);
+      font-weight: 600;
+      opacity: 0;
+      transition: var(--transition);
+    }
+    .card:hover .arrow { opacity: 1; }
+
+    /* ── Bottom CTA ── */
+    .cta-section {
+      text-align: center;
+      margin-top: 64px;
+      padding: 48px 24px;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--card-border);
+    }
+    .cta-section h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .cta-section p { color: var(--text-muted); margin-bottom: 28px; }
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--bili-pink), var(--bili-blue));
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 14px 40px;
+      border-radius: 999px;
+      box-shadow: 0 4px 20px rgba(251,114,153,.4);
+      transition: var(--transition);
+    }
+    .btn-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(251,114,153,.55);
+    }
+    .btn-cta svg { width: 20px; height: 20px; }
+
+    /* ── Divider ── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--card-border), transparent);
+      margin: 40px 0;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: .8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--card-border);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .hero { padding: 56px 16px 40px; }
+      .hero-stats { gap: 12px; }
+      .stat-item { padding: 10px 16px; min-width: 90px; }
+      .stat-item .num { font-size: 1.4rem; }
+      .card-grid { grid-template-columns: 1fr 1fr; }
+      .container { padding: 32px 16px 60px; }
+    }
+    @media (max-width: 360px) {
+      .card-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ HERO ══════════════════════════════════════════ -->
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-badge">DS3043 · Data Analysis Project</div>
+    <h1>Bilibili 每周必看<br>数据分析报告</h1>
+    <p>DS3043 Project &nbsp;|&nbsp; Group XX &nbsp;|&nbsp; 2025</p>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="num">7240+</span><span class="label">数据条目</span></div>
+      <div class="stat-item"><span class="num">27+</span><span class="label">可视化图表</span></div>
+      <div class="stat-item"><span class="num">4</span><span class="label">机器学习模型</span></div>
+      <div class="stat-item"><span class="num">3</span><span class="label">创新发现</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ══ MAIN ══════════════════════════════════════════ -->
+<main class="container">
+
+  <!-- ① 视频数据排行 -->
+  <div class="section-title">
+    <div class="icon">📊</div>
+    <div>
+      <h2>视频数据排行</h2>
+      <p>15 张柱状图 &amp; 1 张饼图，全面呈现热门视频与 UP 主数据</p>
+    </div>
+  </div>
+  <div class="card-grid">
+    <a class="card" href="top10_up_count.html">
+      <div class="card-emoji">🏆</div>
+      <h3>UP主上榜次数 Top10</h3>
+      <p>哪位 UP 主最频繁出现在每周必看？</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+    <a class="card" href="top10_video_view.html">
+      <div class="card-emoji">▶️</div>
+      <h3>视频播放量 Top10</h3>
+      <p>播放量最高的视频排行榜</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+    <a class="card" href="top10_up_view.html">
+      <div class="card-emoji">📺</div>
+      <h3>UP主累计播放量 Top10</h3>
+      <p>累计播放最多的创作者</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+    <a class="card" href="top10_video_danmaku.html">
+      <div class="card-emoji">💬</div>
+      <h3>视频弹幕数 Top10</h3>
+      <p>弹幕最活跃的视频</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+    <a class="card" href="top10_video_reply.html">
+      <div class="card-emoji">🗨️</div>
+      <h3>视频评论数 Top10</h3>
+      <p>引发最多讨论的视频</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+    <a class="card" href="top10_video_favorite.html">
+      <div class="card-emoji">⭐</div>
+      <h3>视频收藏数 Top10</h3>
+      <p>被用户最多收藏的视频</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+    <a class="card" href="top10_video_coin.html">
+      <div class="card-emoji">🪙</div>
+      <h3>视频投币数 Top10</h3>
+      <p>获得最多硬币的视频</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+    <a class="card" href="top10_video_share.html">
+      <div class="card-emoji">📤</div>
+      <h3>视频分享数 Top10</h3>
+      <p>被转发最多的视频</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+    <a class="card" href="top10_video_like.html">
+      <div class="card-emoji">👍</div>
+      <h3>视频点赞数 Top10</h3>
+      <p>获得最多点赞的视频</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+    <a class="card" href="category_pie.html">
+      <div class="card-emoji">🥧</div>
+      <h3>视频分区分布</h3>
+      <p>各内容分区占比玫瑰饼图</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ② UP主分析 -->
+  <div class="section-title">
+    <div class="icon">📈</div>
+    <div>
+      <h2>UP 主分析</h2>
+      <p>从多维指标深入分析头部创作者表现</p>
+    </div>
+  </div>
+  <div class="card-grid">
+    <a class="card" href="top10_up_danmaku.html">
+      <div class="card-emoji">💬</div>
+      <h3>UP主弹幕总量 Top10</h3>
+      <p>弹幕互动最活跃的创作者</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+    <a class="card" href="top10_up_reply.html">
+      <div class="card-emoji">🗨️</div>
+      <h3>UP主评论总量 Top10</h3>
+      <p>引发最多评论讨论的创作者</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+    <a class="card" href="top10_up_favorite.html">
+      <div class="card-emoji">⭐</div>
+      <h3>UP主收藏总量 Top10</h3>
+      <p>视频被收藏最多的创作者</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+    <a class="card" href="top10_up_coin.html">
+      <div class="card-emoji">🪙</div>
+      <h3>UP主投币总量 Top10</h3>
+      <p>获得最多硬币支持的创作者</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+    <a class="card" href="top10_up_share.html">
+      <div class="card-emoji">📤</div>
+      <h3>UP主分享总量 Top10</h3>
+      <p>视频被分享最多的创作者</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+    <a class="card" href="top10_up_like.html">
+      <div class="card-emoji">👍</div>
+      <h3>UP主点赞总量 Top10</h3>
+      <p>获得最多点赞的创作者</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ③ 词云分析 -->
+  <div class="section-title">
+    <div class="icon">☁️</div>
+    <div>
+      <h2>词云分析</h2>
+      <p>对标题、简介和推荐理由进行高频词可视化</p>
+    </div>
+  </div>
+  <div class="card-grid">
+    <a class="card" href="wordcloud_title.html">
+      <div class="card-emoji">🔤</div>
+      <h3>标题高频词云</h3>
+      <p>每周必看视频标题中最常出现的词汇</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+    <a class="card" href="wordcloud_desc.html">
+      <div class="card-emoji">📝</div>
+      <h3>简介高频词云</h3>
+      <p>视频简介文本的词频可视化</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+    <a class="card" href="wordcloud_reason.html">
+      <div class="card-emoji">💡</div>
+      <h3>推荐理由词云</h3>
+      <p>官方推荐理由中的高频关键词</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ④ 机器学习 -->
+  <div class="section-title">
+    <div class="icon">🤖</div>
+    <div>
+      <h2>机器学习分析</h2>
+      <p>相关性热图、分类器对比与视频聚类结果</p>
+    </div>
+  </div>
+  <div class="card-grid">
+    <a class="card" href="correlation_heatmap.html">
+      <div class="card-emoji">🌡️</div>
+      <h3>特征相关性热力图</h3>
+      <p>7 个视频指标的 Spearman 相关系数矩阵</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+    <a class="card" href="classifier_comparison.html">
+      <div class="card-emoji">📐</div>
+      <h3>分类器性能对比</h3>
+      <p>LR / DT / RF / GBT 的 Accuracy vs AUC</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+    <a class="card" href="cluster_scatter.html">
+      <div class="card-emoji">🔵</div>
+      <h3>聚类散点图（PCA）</h3>
+      <p>K-Means 聚类结果 PCA 降维至 2D 展示</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ⑤ 创新分析 -->
+  <div class="section-title">
+    <div class="icon">🔍</div>
+    <div>
+      <h2>创新分析</h2>
+      <p>BNBU 专题 · 新旧对比 · UP主重合 · 分区热度变化 · 3 个有趣发现</p>
+    </div>
+  </div>
+  <div class="card-grid">
+    <a class="card" href="bnbu_compare.html">
+      <div class="card-emoji">🏫</div>
+      <h3>BNBU 视频 vs 全站</h3>
+      <p>北师港浸大相关视频与全站平均指标对比</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+    <a class="card" href="old_vs_new.html">
+      <div class="card-emoji">📅</div>
+      <h3>新旧时期数据对比</h3>
+      <p>前后两期数据在关键指标上的差异分析</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+    <a class="card" href="finding_time_pattern.html">
+      <div class="card-emoji">🕐</div>
+      <h3>发现①：哪天上传最火？</h3>
+      <p>按星期分组的平均播放量折线图</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+    <a class="card" href="finding_title_length.html">
+      <div class="card-emoji">📏</div>
+      <h3>发现②：标题越短越火？</h3>
+      <p>标题字数范围 vs 平均播放量柱状图</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+    <a class="card" href="finding_triple_rate.html">
+      <div class="card-emoji">❤️</div>
+      <h3>发现③：三连率最高视频</h3>
+      <p>（点赞+投币+收藏）/播放量 Top10</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+    <a class="card" href="old_vs_new_stats.html">
+      <div class="card-emoji">📊</div>
+      <h3>新旧指标均值对比</h3>
+      <p>播放量/点赞/投币/收藏：新旧批次分组柱状图对比</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+    <a class="card" href="up_overlap.html">
+      <div class="card-emoji">🔀</div>
+      <h3>UP 主新旧数据重合</h3>
+      <p>持续活跃 · 新面孔 · 淡出，双柱图展示上榜次数</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+    <a class="card" href="category_shift.html">
+      <div class="card-emoji">📉</div>
+      <h3>分区热度变化趋势</h3>
+      <p>新旧数据分区占比折线对比，发现崛起与衰退分区</p>
+      <span class="arrow">查看图表 →</span>
+    </a>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <h2>📡 实时数据查询</h2>
+    <p>访问后端 Flask 应用，查询原始数据 &amp; 实时分析接口</p>
+    <a class="btn-cta" href="http://localhost:5000" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><polyline points="12 8 16 12 12 16"/><line x1="8" y1="12" x2="16" y2="12"/>
+      </svg>
+      前往数据查询网站
+    </a>
+  </div>
+
+</main>
+
+<footer>
+  <p>DS3043 Data Processing and Warehousing &nbsp;|&nbsp; Group XX &nbsp;|&nbsp; 2025 &nbsp;|&nbsp; Bilibili 每周必看 数据分析报告</p>
+</footer>
+
+</body>
+</html>

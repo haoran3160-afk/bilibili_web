@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}注册 · Bilibili 数据管理系统{% endblock %}
+
+{% block content %}
+<div class="container-inner">
+  <div class="auth-wrap">
+    <div class="card">
+      <p class="card-title"><i class="bi bi-person-plus"></i> 注册</p>
+      {% if error %}<div class="alert-soft alert-error">{{ error }}</div>{% endif %}
+      <form method="post">
+        <div class="form-field mb-3">
+          <label>用户名</label>
+          <input name="username" autocomplete="username" required />
+        </div>
+        <div class="form-field mb-3">
+          <label>邮箱</label>
+          <input name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="form-field mb-3">
+          <label>密码</label>
+          <input name="password" type="password" autocomplete="new-password" required />
+        </div>
+        <div class="form-field mb-3">
+          <label>确认密码</label>
+          <input name="confirm" type="password" autocomplete="new-password" required />
+        </div>
+        <button class="btn btn-primary" type="submit"><i class="bi bi-check2"></i> 创建账号</button>
+        <a class="btn btn-secondary" href="/login">已有账号</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

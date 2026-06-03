@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Awesome-pyecharts</title>
+                <script type="text/javascript" src="https://assets.pyecharts.org/assets/v5/echarts.min.js"></script>
+            <script type="text/javascript" src="https://assets.pyecharts.org/assets/v5/echarts-wordcloud.min.js"></script>
+            <script type="text/javascript" src="https://assets.pyecharts.org/assets/v5/themes/macarons.js"></script>
+
+
+<style id="dbms-chart-polish">
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    background: #fff;
+    font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    color: #1f2937;
+    overflow: hidden;
+  }
+  .chart-container {
+    width: 100vw !important;
+    height: 650px !important;
+    min-height: 650px;
+    background: #fff;
+  }
+</style>
+
+
+<script id="dbms-chart-normalizer">
+function __dbmsPolishChart(chart, option) {
+  const file = (location.pathname.split('/').pop() || '').toLowerCase();
+  const isPie = option.series && option.series.some(s => s.type === 'pie');
+  const isBar = option.series && option.series.some(s => s.type === 'bar');
+
+  option.backgroundColor = '#fff';
+
+  const titles = Array.isArray(option.title) ? option.title : (option.title ? [option.title] : []);
+  titles.forEach(t => {
+    t.left = 24;
+    t.top = 20;
+    t.padding = 0;
+    t.itemGap = 12;
+    t.textStyle = Object.assign({
+      color: '#1f2937',
+      fontSize: 20,
+      fontWeight: 800,
+      lineHeight: 28
+    }, t.textStyle || {});
+    t.subtextStyle = Object.assign({
+      color: '#6b7280',
+      fontSize: 13,
+      fontWeight: 600,
+      lineHeight: 20
+    }, t.subtextStyle || {});
+  });
+
+  const legends = Array.isArray(option.legend) ? option.legend : (option.legend ? [option.legend] : []);
+  legends.forEach(l => {
+    l.borderWidth = 0;
+    l.backgroundColor = 'transparent';
+    l.itemWidth = 14;
+    l.itemHeight = 10;
+    l.textStyle = Object.assign({ color: '#374151', fontSize: 12 }, l.textStyle || {});
+  });
+
+  if (isBar) {
+    legends.forEach(l => { l.show = false; });
+    option.grid = Object.assign({
+      top: 106,
+      left: 72,
+      right: 28,
+      bottom: 118,
+      containLabel: true
+    }, option.grid || {});
+    (option.xAxis || []).forEach(axis => {
+      axis.axisLabel = Object.assign({
+        color: '#4b5563',
+        fontSize: 11,
+        lineHeight: 15,
+        interval: 0,
+        hideOverlap: true,
+        overflow: 'truncate',
+        width: 90
+      }, axis.axisLabel || {});
+    });
+    (option.yAxis || []).forEach(axis => {
+      axis.axisLabel = Object.assign({ color: '#4b5563', fontSize: 11 }, axis.axisLabel || {});
+      axis.splitLine = Object.assign({ show: true, lineStyle: { color: '#eef0f4' } }, axis.splitLine || {});
+    });
+    (option.series || []).forEach(s => {
+      if (s.type === 'bar') {
+        s.barMaxWidth = 42;
+        s.itemStyle = Object.assign({ borderRadius: [6, 6, 0, 0] }, s.itemStyle || {});
+      }
+    });
+  }
+
+  if (isPie) {
+    legends.forEach(l => {
+      l.show = true;
+      l.orient = 'vertical';
+      l.right = 24;
+      l.left = null;
+      l.top = 96;
+      l.itemGap = 10;
+      l.type = 'scroll';
+      l.height = 420;
+    });
+    (option.series || []).forEach(s => {
+      if (s.type !== 'pie') return;
+      s.roseType = false;
+      s.radius = ['44%', '68%'];
+      s.center = ['43%', '56%'];
+      s.minAngle = 3;
+      s.avoidLabelOverlap = true;
+      s.label = Object.assign({
+        show: true,
+        formatter: '{b}\\n{d}%',
+        color: '#374151',
+        fontSize: 12,
+        fontWeight: 600,
+        lineHeight: 18
+      }, s.label || {});
+      s.labelLine = Object.assign({
+        show: true,
+        length: 16,
+        length2: 10,
+        smooth: true
+      }, s.labelLine || {});
+      s.itemStyle = Object.assign({
+        borderColor: '#fff',
+        borderWidth: 3
+      }, s.itemStyle || {});
+      s.emphasis = Object.assign({
+        scale: true,
+        scaleSize: 8,
+        label: { fontSize: 14, fontWeight: 800 }
+      }, s.emphasis || {});
+    });
+    option.color = ['#00A1D6', '#FB7299', '#FFB11B', '#7c3aed', '#10b981', '#ef4444', '#64748b', '#8b5cf6', '#14b8a6', '#94a3b8'];
+  }
+
+  chart.setOption(option, true);
+  setTimeout(() => chart.resize(), 80);
+  window.addEventListener('resize', () => chart.resize());
+}
+</script>
+
+</head>
+<body >
+    <div id="dfb01799765f4c0b8e7a8bd1a3cb0fc9" class="chart-container"></div>
+    <script>
+        var chart_dfb01799765f4c0b8e7a8bd1a3cb0fc9 = echarts.init(
+            document.getElementById('dfb01799765f4c0b8e7a8bd1a3cb0fc9'), 'macarons', {renderer: 'canvas'});
+        var option_dfb01799765f4c0b8e7a8bd1a3cb0fc9 = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "wordCloud",
+            "shape": "circle",
+            "rotationRange": [
+                -90,
+                90
+            ],
+            "rotationStep": 45,
+            "girdSize": 20,
+            "sizeRange": [
+                12,
+                72
+            ],
+            "data": [
+                {
+                    "name": "\u4e00\u4e2a",
+                    "value": 244,
+                    "textStyle": {
+                        "color": "rgb(108,77,89)"
+                    }
+                },
+                {
+                    "name": "\u539f\u795e",
+                    "value": 198,
+                    "textStyle": {
+                        "color": "rgb(104,93,71)"
+                    }
+                },
+                {
+                    "name": "\u4e2d\u56fd",
+                    "value": 190,
+                    "textStyle": {
+                        "color": "rgb(34,145,117)"
+                    }
+                },
+                {
+                    "name": "\u5982\u4f55",
+                    "value": 181,
+                    "textStyle": {
+                        "color": "rgb(73,135,117)"
+                    }
+                },
+                {
+                    "name": "\u6e38\u620f",
+                    "value": 176,
+                    "textStyle": {
+                        "color": "rgb(47,111,74)"
+                    }
+                },
+                {
+                    "name": "\u89c6\u9891",
+                    "value": 173,
+                    "textStyle": {
+                        "color": "rgb(82,30,20)"
+                    }
+                },
+                {
+                    "name": "...",
+                    "value": 160,
+                    "textStyle": {
+                        "color": "rgb(46,104,69)"
+                    }
+                },
+                {
+                    "name": "\u4e16\u754c",
+                    "value": 156,
+                    "textStyle": {
+                        "color": "rgb(23,72,6)"
+                    }
+                },
+                {
+                    "name": "\u52a8\u753b",
+                    "value": 151,
+                    "textStyle": {
+                        "color": "rgb(130,140,109)"
+                    }
+                },
+                {
+                    "name": "\u8fd9\u4e48",
+                    "value": 134,
+                    "textStyle": {
+                        "color": "rgb(50,43,153)"
+                    }
+                },
+                {
+                    "name": "\u81ea\u5df1",
+                    "value": 122,
+                    "textStyle": {
+                        "color": "rgb(79,57,150)"
+                    }
+                },
+                {
+                    "name": "\u6311\u6218",
+                    "value": 120,
+                    "textStyle": {
+                        "color": "rgb(38,123,62)"
+                    }
+                },
+                {
+                    "name": "\u771f\u7684",
+                    "value": 115,
+                    "textStyle": {
+                        "color": "rgb(113,105,144)"
+                    }
+                },
+                {
+                    "name": "PV",
+                    "value": 108,
+                    "textStyle": {
+                        "color": "rgb(144,67,154)"
+                    }
+                },
+                {
+                    "name": "\u81ea\u5236",
+                    "value": 99,
+                    "textStyle": {
+                        "color": "rgb(40,77,42)"
+                    }
+                },
+                {
+                    "name": "\u53f2\u4e0a",
+                    "value": 97,
+                    "textStyle": {
+                        "color": "rgb(86,68,20)"
+                    }
+                },
+                {
+                    "name": "\u4f53\u9a8c",
+                    "value": 93,
+                    "textStyle": {
+                        "color": "rgb(48,48,138)"
+                    }
+                },
+                {
+                    "name": "\u5144\u5f1f",
+                    "value": 92,
+                    "textStyle": {
+                        "color": "rgb(149,33,58)"
+                    }
+                },
+                {
+                    "name": "\u4e0d\u8981",
+                    "value": 90,
+                    "textStyle": {
+                        "color": "rgb(83,157,108)"
+                    }
+                },
+                {
+                    "name": "10",
+                    "value": 89,
+                    "textStyle": {
+                        "color": "rgb(83,130,111)"
+                    }
+                },
+                {
+                    "name": "\u53ef\u4ee5",
+                    "value": 87,
+                    "textStyle": {
+                        "color": "rgb(92,151,114)"
+                    }
+                },
+                {
+                    "name": "\u65e0\u6570",
+                    "value": 86,
+                    "textStyle": {
+                        "color": "rgb(29,92,77)"
+                    }
+                },
+                {
+                    "name": "\u7ec8\u4e8e",
+                    "value": 85,
+                    "textStyle": {
+                        "color": "rgb(123,23,143)"
+                    }
+                },
+                {
+                    "name": "\u5927\u5bb6",
+                    "value": 85,
+                    "textStyle": {
+                        "color": "rgb(14,10,74)"
+                    }
+                },
+                {
+                    "name": "\u7adf\u7136",
+                    "value": 83,
+                    "textStyle": {
+                        "color": "rgb(102,63,73)"
+                    }
+                },
+                {
+                    "name": "\u5c0f\u65f6",
+                    "value": 80,
+                    "textStyle": {
+                        "color": "rgb(49,104,65)"
+                    }
+                },
+                {
+                    "name": "\u65b9\u821f",
+                    "value": 79,
+                    "textStyle": {
+                        "color": "rgb(125,80,114)"
+                    }
+                },
+                {
+                    "name": "\u9605\u7247",
+                    "value": 79,
+                    "textStyle": {
+                        "color": "rgb(77,123,69)"
+                    }
+                },
+                {
+                    "name": "\u82f1\u96c4",
+                    "value": 78,
+                    "textStyle": {
+                        "color": "rgb(124,155,64)"
+                    }
+                },
+                {
+                    "name": "\u6ca1\u6709",
+                    "value": 75,
+                    "textStyle": {
+                        "color": "rgb(8,133,141)"
+                    }
+                },
+                {
+                    "name": "\u7f8e\u56fd",
+                    "value": 75,
+                    "textStyle": {
+                        "color": "rgb(128,84,55)"
+                    }
+                },
+                {
+                    "name": "\u5168\u7f51",
+                    "value": 74,
+                    "textStyle": {
+                        "color": "rgb(55,153,38)"
+                    }
+                },
+                {
+                    "name": "\u7535\u5f71",
+                    "value": 74,
+                    "textStyle": {
+                        "color": "rgb(2,66,84)"
+                    }
+                },
+                {
+                    "name": "\u660e\u65e5",
+                    "value": 74,
+                    "textStyle": {
+                        "color": "rgb(138,156,160)"
+                    }
+                },
+                {
+                    "name": "\u7f57\u7fd4",
+                    "value": 71,
+                    "textStyle": {
+                        "color": "rgb(127,94,52)"
+                    }
+                },
+                {
+                    "name": "100",
+                    "value": 71,
+                    "textStyle": {
+                        "color": "rgb(6,16,69)"
+                    }
+                },
+                {
+                    "name": "\u4e00\u8d77",
+                    "value": 71,
+                    "textStyle": {
+                        "color": "rgb(91,1,159)"
+                    }
+                },
+                {
+                    "name": "\u5c45\u7136",
+                    "value": 70,
+                    "textStyle": {
+                        "color": "rgb(28,69,140)"
+                    }
+                },
+                {
+                    "name": "\u9274\u5b9a",
+                    "value": 70,
+                    "textStyle": {
+                        "color": "rgb(59,94,44)"
+                    }
+                },
+                {
+                    "name": "\u89d2\u8272",
+                    "value": 69,
+                    "textStyle": {
+                        "color": "rgb(149,104,17)"
+                    }
+                },
+                {
+                    "name": "MV",
+                    "value": 69,
+                    "textStyle": {
+                        "color": "rgb(140,33,73)"
+                    }
+                },
+                {
+                    "name": "\u756a\u8304",
+                    "value": 68,
+                    "textStyle": {
+                        "color": "rgb(23,123,151)"
+                    }
+                },
+                {
+                    "name": "up",
+                    "value": 67,
+                    "textStyle": {
+                        "color": "rgb(57,26,124)"
+                    }
+                },
+                {
+                    "name": "\u751f\u7269",
+                    "value": 66,
+                    "textStyle": {
+                        "color": "rgb(128,150,145)"
+                    }
+                },
+                {
+                    "name": "\u8fd9\u6837",
+                    "value": 66,
+                    "textStyle": {
+                        "color": "rgb(102,149,72)"
+                    }
+                },
+                {
+                    "name": "2022",
+                    "value": 65,
+                    "textStyle": {
+                        "color": "rgb(112,55,121)"
+                    }
+                },
+                {
+                    "name": "\u8fd8\u539f",
+                    "value": 64,
+                    "textStyle": {
+                        "color": "rgb(88,154,160)"
+                    }
+                },
+                {
+                    "name": "UP",
+                    "value": 64,
+                    "textStyle": {
+                        "color": "rgb(139,54,89)"
+                    }
+                },
+                {
+                    "name": "\u76d8\u70b9",
+                    "value": 63,
+                    "textStyle": {
+                        "color": "rgb(75,155,49)"
+                    }
+                },
+                {
+                    "name": "2021",
+                    "value": 63,
+                    "textStyle": {
+                        "color": "rgb(36,14,120)"
+                    }
+                }
+            ],
+            "drawOutOfBound": false,
+            "textStyle": {
+                "normal": {
+                    "fontFamily": "Microsoft YaHei"
+                },
+                "emphasis": {}
+            }
+        }
+    ],
+    "legend": [
+        {
+            "data": [],
+            "selected": {},
+            "show": true,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderWidth": 1,
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "item",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "textStyle": {
+            "fontSize": 14
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "title": [
+        {
+            "show": true,
+            "text": "\u63a8\u8350\u7406\u7531\u8bcd\u4e91",
+            "target": "blank",
+            "subtext": "\u6570\u636e\u6765\u6e90\uff1aBilibili \u6bcf\u5468\u5fc5\u770b\u699c\uff08DS3043 Project\uff09",
+            "subtarget": "blank",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ]
+};
+        __dbmsPolishChart(chart_dfb01799765f4c0b8e7a8bd1a3cb0fc9, option_dfb01799765f4c0b8e7a8bd1a3cb0fc9);
+    </script>
+</body>
+</html>

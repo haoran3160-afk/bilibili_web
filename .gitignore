@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# OS metadata
+.DS_Store
+._*
+Thumbs.db
+__MACOSX/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+win_*.out.log
+win_*.err.log
+
+# Runtime databases and database data directories
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+.mysql_data/
+.mysql_runtime/
+
+# Machine-specific generated SQL
+11_dbms/sql/load_csv_auto.sql
+
+# Submission and review archives
+*.zip
+_clean_submit_work/
+_submission_review_*/
+
+# Large local-only exports
+12_data_export_for_qa/
+
+# IDE files
+.idea/
+.vscode/
