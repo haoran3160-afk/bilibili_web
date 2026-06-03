@@ -31,5 +31,5 @@ fi
 
 echo "== Starting BiliAnalytics web app =="
 echo "URL: http://127.0.0.1:5001"
-cd "$PROJECT_ROOT/10_web_app"
+cd "$PROJECT_ROOT/07_web_app"
 "$PYTHON_BIN" app.py

@@ -39,7 +39,7 @@ if errorlevel 1 (
 
 echo == Starting BiliAnalytics web app ==
 echo URL: http://127.0.0.1:5001
-cd /d "%ROOT%\10_web_app"
+cd /d "%ROOT%\07_web_app"
 "%PYTHON_EXE%" app.py
 exit /b 0
 

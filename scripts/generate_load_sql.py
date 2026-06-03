@@ -7,8 +7,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "11_dbms" / "sql" / "load_csv_auto.sql"
-CSV_DIR = ROOT / "11_dbms" / "generated_csv"
+OUT = ROOT / "08_dbms" / "sql" / "load_csv_auto.sql"
+CSV_DIR = ROOT / "08_dbms" / "generated_csv"
 
 TABLES = [
     "users",

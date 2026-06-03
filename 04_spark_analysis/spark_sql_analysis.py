@@ -35,7 +35,7 @@ def load_txt_with_pandas(txt_path):
 
 
 def save_word_counts_from_series(series, output_path):
-    stopwords_path = os.path.join("..", "03_preprocess", "chineseStopWords.txt")
+    stopwords_path = os.path.join("..", "02_preprocess", "chineseStopWords.txt")
     stopwords = set()
     if os.path.exists(stopwords_path):
         with open(stopwords_path, "r", encoding="utf-8") as f:
@@ -257,7 +257,7 @@ def word_frequency_analysis(spark, field_name, output_dir):
     print(f"# 正在执行：word_frequency_analysis on {field_name}")
     print("=" * 60)
     
-    stopwords_path = os.path.join("..", "03_preprocess", "chineseStopWords.txt")
+    stopwords_path = os.path.join("..", "02_preprocess", "chineseStopWords.txt")
     stopwords = set()
     if os.path.exists(stopwords_path):
         with open(stopwords_path, "r", encoding="utf-8") as f:

@@ -15,7 +15,7 @@ from sklearn.decomposition import PCA
 # ─────────────────────────────────────────────
 # 路径配置
 # ─────────────────────────────────────────────
-BASE_DIR   = Path(__file__).parent          # 09_visualization/
+BASE_DIR   = Path(__file__).parent          # 06_visualization/
 RESULT_DIR = BASE_DIR.parent / "08_static_result"
 OUT_DIR    = BASE_DIR / "html_result"
 OUT_DIR.mkdir(exist_ok=True)

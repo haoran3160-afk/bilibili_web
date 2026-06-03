@@ -47,7 +47,7 @@ if [[ "$BILIBILI_DB_NAME" != "bilibili_dbms" ]]; then
   exit 1
 fi
 build_mysql_args_without_db
-"$MYSQL_BIN" "${MYSQL_ARGS[@]}" < "$PROJECT_ROOT/11_dbms/sql/schema.sql"
+"$MYSQL_BIN" "${MYSQL_ARGS[@]}" < "$PROJECT_ROOT/08_dbms/sql/schema.sql"
 
 echo "[2/3] Generating local CSV import SQL..."
 LOAD_SQL="$("$PYTHON_BIN" "$PROJECT_ROOT/scripts/generate_load_sql.py")"
@@ -59,7 +59,7 @@ build_mysql_args_with_db
 echo
 echo "[OK] Database imported. Row counts:"
 build_mysql_args_with_db
-"$MYSQL_BIN" "${MYSQL_ARGS[@]}" < "$PROJECT_ROOT/11_dbms/sql/verify_counts.sql"
+"$MYSQL_BIN" "${MYSQL_ARGS[@]}" < "$PROJECT_ROOT/08_dbms/sql/verify_counts.sql"
 
 echo
 echo "Next: ./scripts/run_web.sh"

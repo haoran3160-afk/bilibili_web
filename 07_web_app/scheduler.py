@@ -26,7 +26,7 @@ SNAPSHOT_PATH = BASE_DIR / '02_data_bnbu' / 'latest_snapshot.json'
 DANMAKU_DIR = BASE_DIR / '02_data_bnbu' / 'danmaku'
 WORDCLOUD_CSV = BASE_DIR / '08_static_result' / 'bnbu' / 'danmaku_wordcloud.csv'
 CRAWLER_SCRIPT = BASE_DIR / '01_crawler' / 'bnbu_crawler' / 'run_once.py'
-ANALYSIS_SCRIPT = BASE_DIR / '07_extra_analysis' / 'bnbu_deep_analysis.py'
+ANALYSIS_SCRIPT = BASE_DIR / '05_extra_analysis' / 'bnbu_deep_analysis.py'
 SCHEMA_FILE = Path(__file__).parent / 'bnbu_schema.sql'
 
 

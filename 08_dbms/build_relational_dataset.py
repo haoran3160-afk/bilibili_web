@@ -5,8 +5,8 @@ The script uses real Bilibili weekly JSON / cleaned CSV data as the seed data,
 then generates realistic workload tables such as users, favorites, comments,
 admin logs, historical statistics, and video-tag links.
 
-Output files are written to 11_dbms/generated_csv by default and match the
-tables in 11_dbms/sql/schema.sql.
+Output files are written to 08_dbms/generated_csv by default and match the
+tables in 08_dbms/sql/schema.sql.
 """
 
 from __future__ import annotations
@@ -26,7 +26,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RAW_DIRS = [ROOT / "00_raw_data" / "data", ROOT / "02_data_new"]
 DEFAULT_CLEANED_CSV = ROOT / "04_cleaned" / "bilibili_all.csv"
-DEFAULT_OUTPUT_DIR = ROOT / "11_dbms" / "generated_csv"
+DEFAULT_OUTPUT_DIR = ROOT / "08_dbms" / "generated_csv"
 
 COMMENT_TEMPLATES = [
     "这个视频信息量很大，值得收藏。",

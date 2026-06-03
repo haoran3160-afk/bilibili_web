@@ -14,7 +14,7 @@ This folder contains the normalized database layer for the COMP3013 project.
 From the project root:
 
 ```bash
-python3 11_dbms/build_relational_dataset.py
+python3 08_dbms/build_relational_dataset.py
 ```
 
 Default output scale:
@@ -42,7 +42,7 @@ support performance testing.
 ## Import Into MySQL
 
 ```bash
-mysql -u root -p < 11_dbms/sql/schema.sql
+mysql -u root -p < 08_dbms/sql/schema.sql
 ```
 
 Then edit `sql/load_csv_template.sql` and replace:
@@ -54,5 +54,5 @@ Then edit `sql/load_csv_template.sql` and replace:
 with the absolute path to this project folder. Then run:
 
 ```bash
-mysql --local-infile=1 -u root -p bilibili_dbms < 11_dbms/sql/load_csv_template.sql
+mysql --local-infile=1 -u root -p bilibili_dbms < 08_dbms/sql/load_csv_template.sql
 ```

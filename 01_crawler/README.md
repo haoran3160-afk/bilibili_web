@@ -184,7 +184,7 @@ resp = requests.get(url, headers=headers, proxies=proxies, timeout=REQUEST_TIMEO
 推荐数据集：
 - [Bilibili Video Dataset](https://www.kaggle.com/search?q=bilibili)（在 Kaggle 搜索最新结果）
 
-下载后将 CSV/JSON 文件放入 `02_data_new/`，并在 `03_preprocess/preprocess.py` 中调整读取逻辑。
+下载后将 CSV/JSON 文件放入 `02_data_new/`，并在 `02_preprocess/preprocess.py` 中调整读取逻辑。
 
 > ⚠️ 在报告中注明数据来源为第三方开源数据集，并说明原始爬取受限的原因。
 

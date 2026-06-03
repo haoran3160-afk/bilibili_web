@@ -83,9 +83,9 @@ Start web app:
 
 The setup flow is:
 
-1. Run `11_dbms/sql/schema.sql`.
-2. Generate `11_dbms/sql/load_csv_auto.sql` for the current local path.
-3. Import CSV files from `11_dbms/generated_csv/`.
+1. Run `08_dbms/sql/schema.sql`.
+2. Generate `08_dbms/sql/load_csv_auto.sql` for the current local path.
+3. Import CSV files from `08_dbms/generated_csv/`.
 4. Run row-count verification.
 
 `load_csv_auto.sql` is intentionally not tracked because it contains machine-specific absolute paths.

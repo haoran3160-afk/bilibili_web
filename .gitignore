@@ -40,7 +40,7 @@ win_*.err.log
 .mysql_runtime/
 
 # Machine-specific generated SQL
-11_dbms/sql/load_csv_auto.sql
+08_dbms/sql/load_csv_auto.sql
 
 # Submission and review archives
 *.zip

@@ -10,7 +10,7 @@ init_db.py
   4. 导入完成后打印总行数
 
 用法：
-  cd 10_web_app
+  cd 07_web_app
   python init_db.py
 """
 
@@ -20,7 +20,7 @@ import sqlite3
 from typing import Optional
 
 # ── 路径配置 ────────────────────────────────────────────────
-# 脚本所在目录（10_web_app/）
+# 脚本所在目录（07_web_app/）
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # CSV 数据源：04_cleaned/bilibili_all.csv

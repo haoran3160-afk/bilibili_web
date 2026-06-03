@@ -13,7 +13,7 @@ The system models weekly Bilibili video rankings and related user behavior. It s
 - user registration, login, favorites, comments, and admin management flows
 - MySQL schema setup with primary keys, foreign keys, unique constraints, indexes, and triggers
 - CSV-based database import for reproducible local deployment
-- offline analytics and visualization assets for course presentation
+- offline analytics and visualization assets for course review
 
 ## Architecture
 
@@ -41,16 +41,16 @@ Core modules:
 | Path | Purpose |
 |---|---|
 | `01_crawler/` | Data collection scripts used during the course project. |
-| `03_preprocess/` | Data preprocessing and cleaning utilities. |
-| `05_hadoop_scripts/` | Hadoop-oriented processing scripts for batch analysis. |
-| `06_spark_analysis/` | Spark analysis scripts. |
-| `07_extra_analysis/` | Additional exploratory analysis. |
-| `09_visualization/` | Generated visualization pages and chart assets. |
-| `10_web_app/` | Flask web application, templates, static assets, and database access code. |
-| `11_dbms/` | MySQL schema, generated relational CSV tables, and dataset builder. |
+| `02_preprocess/` | Data preprocessing and cleaning utilities. |
+| `03_hadoop_scripts/` | Hadoop-oriented processing scripts for batch analysis. |
+| `04_spark_analysis/` | Spark analysis scripts. |
+| `05_extra_analysis/` | Additional exploratory analysis. |
+| `06_visualization/` | Generated visualization pages and chart assets. |
+| `07_web_app/` | Flask web application, templates, static assets, and database access code. |
+| `08_dbms/` | MySQL schema, generated relational CSV tables, and dataset builder. |
 | `scripts/` | Cross-platform setup helpers for environment checks, SQL generation, and web startup. |
 | `run_scripts/` | Teammate-friendly Windows and macOS entry scripts. |
-| `docs/` | ER diagrams, final report, and presentation materials. |
+| `09_docs/` | ER diagrams and project running notes. |
 
 ## Database Design
 
@@ -70,11 +70,11 @@ Main design points:
 - Composite constraints enforce ranking and interaction integrity, including `(week_id, rank_position)`, `(week_id, video_id)`, `(video_id, record_date)`, and `(user_id, video_id)`.
 - Triggers update the latest `video_statistics.favorite_count` when a favorite is inserted or deleted.
 
-ER diagrams and schema visuals are available in `docs/er_diagram/`.
+ER diagrams and schema visuals are available in `09_docs/er_diagram/`.
 
 ## Dataset
 
-The reproducible relational dataset is stored in `11_dbms/generated_csv/`.
+The reproducible relational dataset is stored in `08_dbms/generated_csv/`.
 
 Approximate table scale:
 
@@ -187,13 +187,12 @@ username: admin_00001
 password: bilibili-admin_00001-demo
 ```
 
-More detailed setup notes are in `docs/RUN_GUIDE.md`.
+More detailed setup notes are in `09_docs/RUN_GUIDE.md`.
 
-## Course Deliverables
+## Project Documents
 
-- Final report: `docs/presentation/COMP3013_Group20_Final_Report.pdf`
-- Presentation deck: `docs/presentation/Group20.pptx`
-- ER diagrams: `docs/er_diagram/`
+- ER diagrams: `09_docs/er_diagram/`
+- Run guide: `09_docs/RUN_GUIDE.md`
 
 ## Notes
 

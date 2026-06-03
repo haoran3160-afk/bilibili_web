@@ -62,7 +62,7 @@ if not "%CONFIRM%"=="YES" (
 )
 
 echo [1/3] Creating schema...
-"%MYSQL_BIN%" --host="%BILIBILI_DB_HOST%" --port="%BILIBILI_DB_PORT%" --user="%BILIBILI_DB_USER%" --password="%BILIBILI_DB_PASSWORD%" < "%ROOT%\11_dbms\sql\schema.sql"
+"%MYSQL_BIN%" --host="%BILIBILI_DB_HOST%" --port="%BILIBILI_DB_PORT%" --user="%BILIBILI_DB_USER%" --password="%BILIBILI_DB_PASSWORD%" < "%ROOT%\08_dbms\sql\schema.sql"
 if errorlevel 1 exit /b 1
 
 echo [2/3] Generating local CSV import SQL...
@@ -70,12 +70,12 @@ echo [2/3] Generating local CSV import SQL...
 if errorlevel 1 exit /b 1
 
 echo [3/3] Importing CSV files...
-"%MYSQL_BIN%" --local-infile=1 --host="%BILIBILI_DB_HOST%" --port="%BILIBILI_DB_PORT%" --user="%BILIBILI_DB_USER%" --password="%BILIBILI_DB_PASSWORD%" "%BILIBILI_DB_NAME%" < "%ROOT%\11_dbms\sql\load_csv_auto.sql"
+"%MYSQL_BIN%" --local-infile=1 --host="%BILIBILI_DB_HOST%" --port="%BILIBILI_DB_PORT%" --user="%BILIBILI_DB_USER%" --password="%BILIBILI_DB_PASSWORD%" "%BILIBILI_DB_NAME%" < "%ROOT%\08_dbms\sql\load_csv_auto.sql"
 if errorlevel 1 exit /b 1
 
 echo.
 echo [OK] Database imported. Row counts:
-"%MYSQL_BIN%" --host="%BILIBILI_DB_HOST%" --port="%BILIBILI_DB_PORT%" --user="%BILIBILI_DB_USER%" --password="%BILIBILI_DB_PASSWORD%" "%BILIBILI_DB_NAME%" < "%ROOT%\11_dbms\sql\verify_counts.sql"
+"%MYSQL_BIN%" --host="%BILIBILI_DB_HOST%" --port="%BILIBILI_DB_PORT%" --user="%BILIBILI_DB_USER%" --password="%BILIBILI_DB_PASSWORD%" "%BILIBILI_DB_NAME%" < "%ROOT%\08_dbms\sql\verify_counts.sql"
 
 echo.
 echo Next: double-click run_scripts\windows_run_web.bat

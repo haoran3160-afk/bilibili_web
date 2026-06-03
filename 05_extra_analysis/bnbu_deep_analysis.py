@@ -26,7 +26,7 @@ INPUT_SNAPSHOT = Path('../02_data_bnbu/latest_snapshot.json')
 INPUT_DANMAKU_DIR = Path('../02_data_bnbu/danmaku')
 OUTPUT_DIR = Path('../08_static_result/bnbu')
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-STOPWORDS_FILE = Path('../03_preprocess/chineseStopWords.txt')
+STOPWORDS_FILE = Path('../02_preprocess/chineseStopWords.txt')
 
 
 # ─── 数据加载 ─────────────────────────────────────────────────────────────────

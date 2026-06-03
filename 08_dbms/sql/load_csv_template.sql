@@ -1,90 +1,90 @@
 -- Template for importing generated CSV files into MySQL.
 -- Run after schema.sql. Replace /ABS/PATH/TO/database with your project path.
 -- Example:
--- mysql --local-infile=1 -u root -p bilibili_dbms < 11_dbms/sql/load_csv_template.sql
+-- mysql --local-infile=1 -u root -p bilibili_dbms < 08_dbms/sql/load_csv_template.sql
 
 USE bilibili_dbms;
 
 SET FOREIGN_KEY_CHECKS = 1;
 
-LOAD DATA LOCAL INFILE '/ABS/PATH/TO/database/11_dbms/generated_csv/users.csv'
+LOAD DATA LOCAL INFILE '/ABS/PATH/TO/database/08_dbms/generated_csv/users.csv'
 INTO TABLE users
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' ESCAPED BY '\\'
 LINES TERMINATED BY '\r\n'
 IGNORE 1 ROWS;
 
-LOAD DATA LOCAL INFILE '/ABS/PATH/TO/database/11_dbms/generated_csv/uploaders.csv'
+LOAD DATA LOCAL INFILE '/ABS/PATH/TO/database/08_dbms/generated_csv/uploaders.csv'
 INTO TABLE uploaders
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' ESCAPED BY '\\'
 LINES TERMINATED BY '\r\n'
 IGNORE 1 ROWS;
 
-LOAD DATA LOCAL INFILE '/ABS/PATH/TO/database/11_dbms/generated_csv/categories.csv'
+LOAD DATA LOCAL INFILE '/ABS/PATH/TO/database/08_dbms/generated_csv/categories.csv'
 INTO TABLE categories
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' ESCAPED BY '\\'
 LINES TERMINATED BY '\r\n'
 IGNORE 1 ROWS;
 
-LOAD DATA LOCAL INFILE '/ABS/PATH/TO/database/11_dbms/generated_csv/videos.csv'
+LOAD DATA LOCAL INFILE '/ABS/PATH/TO/database/08_dbms/generated_csv/videos.csv'
 INTO TABLE videos
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' ESCAPED BY '\\'
 LINES TERMINATED BY '\r\n'
 IGNORE 1 ROWS;
 
-LOAD DATA LOCAL INFILE '/ABS/PATH/TO/database/11_dbms/generated_csv/weeks.csv'
+LOAD DATA LOCAL INFILE '/ABS/PATH/TO/database/08_dbms/generated_csv/weeks.csv'
 INTO TABLE weeks
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' ESCAPED BY '\\'
 LINES TERMINATED BY '\r\n'
 IGNORE 1 ROWS;
 
-LOAD DATA LOCAL INFILE '/ABS/PATH/TO/database/11_dbms/generated_csv/weekly_rankings.csv'
+LOAD DATA LOCAL INFILE '/ABS/PATH/TO/database/08_dbms/generated_csv/weekly_rankings.csv'
 INTO TABLE weekly_rankings
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' ESCAPED BY '\\'
 LINES TERMINATED BY '\r\n'
 IGNORE 1 ROWS;
 
-LOAD DATA LOCAL INFILE '/ABS/PATH/TO/database/11_dbms/generated_csv/video_statistics.csv'
+LOAD DATA LOCAL INFILE '/ABS/PATH/TO/database/08_dbms/generated_csv/video_statistics.csv'
 INTO TABLE video_statistics
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' ESCAPED BY '\\'
 LINES TERMINATED BY '\r\n'
 IGNORE 1 ROWS;
 
-LOAD DATA LOCAL INFILE '/ABS/PATH/TO/database/11_dbms/generated_csv/tags.csv'
+LOAD DATA LOCAL INFILE '/ABS/PATH/TO/database/08_dbms/generated_csv/tags.csv'
 INTO TABLE tags
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' ESCAPED BY '\\'
 LINES TERMINATED BY '\r\n'
 IGNORE 1 ROWS;
 
-LOAD DATA LOCAL INFILE '/ABS/PATH/TO/database/11_dbms/generated_csv/video_tags.csv'
+LOAD DATA LOCAL INFILE '/ABS/PATH/TO/database/08_dbms/generated_csv/video_tags.csv'
 INTO TABLE video_tags
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' ESCAPED BY '\\'
 LINES TERMINATED BY '\r\n'
 IGNORE 1 ROWS;
 
-LOAD DATA LOCAL INFILE '/ABS/PATH/TO/database/11_dbms/generated_csv/favorites.csv'
+LOAD DATA LOCAL INFILE '/ABS/PATH/TO/database/08_dbms/generated_csv/favorites.csv'
 INTO TABLE favorites
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' ESCAPED BY '\\'
 LINES TERMINATED BY '\r\n'
 IGNORE 1 ROWS;
 
-LOAD DATA LOCAL INFILE '/ABS/PATH/TO/database/11_dbms/generated_csv/comments.csv'
+LOAD DATA LOCAL INFILE '/ABS/PATH/TO/database/08_dbms/generated_csv/comments.csv'
 INTO TABLE comments
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' ESCAPED BY '\\'
 LINES TERMINATED BY '\r\n'
 IGNORE 1 ROWS;
 
-LOAD DATA LOCAL INFILE '/ABS/PATH/TO/database/11_dbms/generated_csv/admin_logs.csv'
+LOAD DATA LOCAL INFILE '/ABS/PATH/TO/database/08_dbms/generated_csv/admin_logs.csv'
 INTO TABLE admin_logs
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' ESCAPED BY '\\'
